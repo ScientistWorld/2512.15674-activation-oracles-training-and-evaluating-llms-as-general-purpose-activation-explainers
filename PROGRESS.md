@@ -5,17 +5,17 @@
 - Paper analyzed and upstream repository cloned into `method/upstream_activation_oracles`.
 - Implemented a compact Activation Oracle reproduction with additive norm-matched injection after layer 1, source activation collection, and LoRA training.
 - Built a method-agnostic evaluator and a balanced majority baseline. The local baseline run scores 0.50 accuracy, confirming the held-out set is not trivially imbalanced.
-- The GPU smoke job completed the paper-method training path for 40 LoRA steps before failing in the prediction phase; this is progress toward `method_runs` but not a completed milestone yet.
+- The GPU smoke job `4f26961f-c3e` completed the full train-predict-evaluate path with the paper-method activation collection and injection loop.
 
 ## Results
 
 - `majority_yes` on `heldout_binary_classification`: 0.50 accuracy.
-- Activation Oracle results are pending the submitted GPU job.
+- `activation_oracle_qwen3_1_7b_lora` after 40 LoRA steps: 0.50 accuracy. It predicted `No` for all 120 held-out examples, so this is `method_runs`, not `core_claim`.
 
 ## Remaining
 
-- Run the GPU job to verify the Activation Oracle trains and writes predictions.
-- If the method beats the 0.50 baseline, update `MILESTONES.md` to `core_claim`; if it only runs, update to `method_runs` and inspect accuracy.
+- Run a longer training job now that the full pipeline is stable.
+- If the method beats the 0.50 baseline, update `MILESTONES.md` to `core_claim`; if it remains at baseline, inspect whether the held-out task split is too far out of domain for the scaled model and dataset.
 - Expand toward PersonaQA or secret-keeping if budget remains.
 
 ## Issues
@@ -25,6 +25,7 @@
 - Job `182ec820-814` loaded Qwen3-1.7B and initialized the LoRA adapter, then failed before the first optimization step because the hook helper did not find Qwen's nested `.model.layers`. `method/activation_oracle/ao_model.py` now searches PEFT and HF wrapper layouts.
 - Job `1e5ec50f-a71` got through layer discovery but failed because `device_map="auto"` sharded layers and returned activations on a different CUDA device than the indexing tensors. Automatic sharding is now disabled for the 1.7B model, and selected activations are moved onto the training device.
 - Job `95cd25db-5f3` completed 40 optimization steps and saved an adapter, then failed during `model.generate`. The injection hook was being reused during cached decode steps where the placeholder position no longer exists in the one-token generation input. Prediction now uses a single injected forward pass and compares next-token logits for `Yes` and `No`, which is the required binary output for this evaluation.
+- Job `4f26961f-c3e` exited successfully and wrote `scoring/scores.json`. The short smoke-training budget was insufficient: prediction distribution was 120 `No` / 0 `Yes`, producing chance accuracy on the balanced set. The next job increases training to 720 steps with a higher learning rate.
 
 ## Deviations from Paper
 

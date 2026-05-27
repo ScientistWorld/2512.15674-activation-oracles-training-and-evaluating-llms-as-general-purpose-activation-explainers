@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry GPU smoke job after replacing cached generation with single-pass injected Yes/No logit decoding; runs 40 LoRA steps and evaluation."
+milestone: method_runs
+notes: "Run a longer 720-step Activation Oracle training pass after the successful smoke run stayed at chance accuracy."

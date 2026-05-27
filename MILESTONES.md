@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -24,6 +24,11 @@
 ### [2026-05-27 00:45] - none
 - Job `95cd25db-5f3` completed the 40-step LoRA training loop, with loss falling from about 15.9 to 8.0, then failed during cached autoregressive prediction.
 - Patched prediction to score injected next-token `Yes`/`No` logits in one forward pass, avoiding generation cache re-entry while preserving the Activation Oracle injection computation.
+
+### [2026-05-27 00:50] - method_runs
+- Job `4f26961f-c3e` completed training, prediction, evaluation, and validation end to end with the paper's activation collection and injection algorithm.
+- The 40-step run scored 0.50 accuracy, equal to the balanced majority baseline, so it demonstrates executable method code but does not support the core claim yet.
+- Increased the next run to 3 epochs / 720 steps at learning rate 5e-5 to test whether the adapter needs real training rather than a short smoke run.
 
 ## Stop Justification
 - Not stopped.

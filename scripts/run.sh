@@ -8,6 +8,6 @@ PYTHON_BIN="${PYTHON_BIN:-python3}"
 
 "$PYTHON_BIN" data/synthetic_latentqa.py --output data/latentqa_synthetic.jsonl
 bash scripts/baseline.sh
-bash scripts/method.sh --epochs 1 --batch-size 2 --max-steps 40
+bash scripts/method.sh --epochs 3 --batch-size 2 --max-steps 720 --lr 5e-5
 bash scripts/evaluate.sh
 "$PYTHON_BIN" validate.py --compare

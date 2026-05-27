@@ -34,5 +34,5 @@
 - [x] Qwen3-1.7B linked into `data/downloads/` for this machine
 
 ## Milestones
-- [ ] `method_runs`
+- [x] `method_runs`
 - [ ] `core_claim`
