@@ -17,5 +17,9 @@
 - Job `182ec820-814` loaded the model and LoRA adapter but failed before training because the activation hook helper assumed a direct `.layers` attribute.
 - Patched layer discovery for Qwen/HuggingFace/PEFT wrapper layouts.
 
+### [2026-05-27 00:39] - none
+- Job `1e5ec50f-a71` progressed to activation collection and failed on cross-device indexing caused by `device_map="auto"`.
+- Patched training and prediction to keep Qwen3-1.7B on one GPU and move selected activations to the injection device.
+
 ## Stop Justification
 - Not stopped.

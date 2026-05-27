@@ -41,9 +41,9 @@ def main():
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    base = AutoModelForCausalLM.from_pretrained(
-        args.model_path, torch_dtype=dtype, device_map="auto" if torch.cuda.is_available() else None, local_files_only=True
-    )
+    base = AutoModelForCausalLM.from_pretrained(args.model_path, torch_dtype=dtype, local_files_only=True)
+    if torch.cuda.is_available():
+        base = base.to("cuda")
     model = PeftModel.from_pretrained(base, args.adapter, local_files_only=True)
     model.eval()
     device = next(model.parameters()).device
@@ -58,7 +58,7 @@ def main():
             with model.disable_adapter():
                 acts = collect_residual_activations(model, target.input_ids, target.attention_mask, source_layer)
             length = int(target.attention_mask.sum().item()) - 1
-            vector = acts[:, length : length + 1, :]
+            vector = acts[:, length : length + 1, :].to(device)
             prompt = f"Layer 50: {PLACEHOLDER} {ex['oracle_question']} Answer:"
             oracle = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(device)
             positions = [i for i, tok in enumerate(oracle.input_ids[0].tolist()) if tok == placeholder_token_id]

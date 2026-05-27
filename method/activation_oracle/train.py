@@ -119,9 +119,9 @@ def main():
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model_path, torch_dtype=dtype, device_map="auto" if torch.cuda.is_available() else None, local_files_only=True
-    )
+    model = AutoModelForCausalLM.from_pretrained(args.model_path, torch_dtype=dtype, local_files_only=True)
+    if torch.cuda.is_available():
+        model = model.to("cuda")
     lora_cfg = LoraConfig(
         r=64,
         lora_alpha=128,
@@ -168,7 +168,10 @@ def main():
                         layer_idx,
                     )
                     lengths = batch["target_mask"][idxs].sum(dim=1) - 1
-                    vectors[idxs, 0, :] = acts[torch.arange(len(idxs), device=device), lengths, :]
+                    act_device = acts.device
+                    row_idx = torch.arange(len(idxs), device=act_device)
+                    selected = acts[row_idx, lengths.to(act_device), :].to(device=device, dtype=dtype)
+                    vectors[idxs, 0, :] = selected
 
             spec = InjectionSpec(vectors=vectors, positions=batch["placeholder_positions"])
             with additive_norm_matched_injection(model, spec, injection_layer=1):
