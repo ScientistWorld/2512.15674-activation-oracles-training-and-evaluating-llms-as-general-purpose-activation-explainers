@@ -3,6 +3,7 @@
 ## What Works
 
 - Current parseable milestone is `core_claim_plus`; the last successful GPU job completed the full train-predict-evaluate-validate path.
+- The 2026-05-27 continuation audit restored `core_claim_plus` after rechecking method integrity, evaluator independence, score provenance, deliverables, and validation output.
 - Continuation audit confirmed the method implementation is not a surrogate: the code implements target activation collection, additive norm-matched injection into placeholder tokens after layer 1, and LoRA training of the oracle.
 - `scoring/reference.json` now includes exact paper-reported reference values for Taboo secret-keeping, Secret Side Constraint, and emergent-misalignment model diffing, while clearly labeling the compact runnable-gym targets as scaled references.
 - Paper analyzed and upstream repository cloned into `method/upstream_activation_oracles`.
@@ -37,6 +38,7 @@
 - Job `7d52d4b5-307` completed the two-split setup but did not beat the majority baseline. Inspection showed the in-domain split still introduced distribution shifts: subtraction instead of the trained addition form and alternate text templates. The next run uses held-out examples from the same task distributions as training.
 - Job `1024624d-d74` completed the matched-distribution split but still scored below the majority baseline. The method now injects three contiguous activations from the end of each target prompt, preserving the paper's multi-vector input mechanism and giving the oracle access to nearby evidence tokens rather than only the final token.
 - Job `d3d641cb-699` completed the three-vector setup and reached `core_claim_plus`: 0.833 in-domain and 0.594 out-of-domain. This confirms that the earlier failures were caused by an under-informative one-vector scaled setup rather than a broken activation-injection pipeline.
+- Continuation audit found no integrity issues requiring code changes: scores recompute from JSONL artifacts, `eval/` remains independent of `method/`, and `python3 validate.py --compare` passes.
 
 ## Deviations from Paper
 

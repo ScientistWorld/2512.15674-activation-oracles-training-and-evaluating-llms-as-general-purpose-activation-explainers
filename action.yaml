@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Verified packaged Activation Oracle reproduction: last GPU job reached 0.833 in-domain and 0.594 OOD accuracy versus 0.50 majority baseline, and validate.py --compare passes. Stopping before higher milestones because full paper coverage requires substantially larger datasets/models and external fine-tuned audit suites."
+notes: "Continuation audit restored core_claim_plus: method, evaluator independence, score provenance, scripts, and docs were rechecked; scripts/evaluate.sh and validate.py --compare pass with 0.833 in-domain and 0.594 OOD accuracy versus 0.50 majority baseline."

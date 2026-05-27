@@ -17,5 +17,10 @@
 - `python3 validate.py --compare` passes import separation, evaluator-output, and shared-path checks.
 - Higher milestones would require larger public datasets or paper-specific fine-tuned audit models beyond this compact packaged reproduction.
 
+### [2026-05-27 01:26] - core_claim_plus
+- Continuation audit rechecked method, evaluation, scoring docs, scripts, and environment after the milestone reset.
+- Confirmed the implementation is the paper's Activation Oracle computation rather than a surrogate, and that `eval/` scores artifact files without importing `method/`.
+- Restored `core_claim_plus` because `scripts/evaluate.sh` and `python3 validate.py --compare` pass and the artifact-backed scores still beat the majority baseline on both target splits.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. The workspace implements the paper's actual Activation Oracle algorithm and validates it on a compact but non-trivial benchmark. Remaining paper results require substantially larger datasets/models or external fine-tuned audit suites.
