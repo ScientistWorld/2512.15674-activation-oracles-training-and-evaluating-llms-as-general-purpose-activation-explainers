@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "Run the initial Qwen3-1.7B Activation Oracle LoRA training/evaluation smoke job. If it completes, inspect scores for method_runs or core_claim."
