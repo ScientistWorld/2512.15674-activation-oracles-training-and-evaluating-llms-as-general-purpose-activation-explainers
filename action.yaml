@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added balanced_accuracy to train/test scoring, zero-weighted paper-only reference experiments, and completed metric descriptions. Notes: split score stubs absent; see DESIGN_NOTES.md for runner concerns."
+notes: "Improvements: added balanced_accuracy to train/test scoring, made paper-only reference experiments coefficient-zero with validator-minimal weights, and completed metric descriptions. Notes: split score stubs absent; see DESIGN_NOTES.md for runner concerns."

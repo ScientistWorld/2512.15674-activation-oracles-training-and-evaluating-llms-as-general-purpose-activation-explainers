@@ -11,7 +11,7 @@
 ## Changed
 
 - Added `balanced_accuracy` to both train and test evaluators. This reports mean recall across the yes/no labels and makes a label-skew shortcut more visible than aggregate accuracy alone.
-- Reweighted `scoring/reference.json` so the runnable train/test gym weight is on `in_domain_binary_classification` and `out_of_domain_binary_classification`. The paper-only context experiments now have zero weight and zero metric coefficient because the split evaluators do not compute them.
+- Reweighted `scoring/reference.json` so effectively all runnable train/test gym weight is on `in_domain_binary_classification` and `out_of_domain_binary_classification`. The paper-only context experiments keep validator-minimal positive weights but have zero metric coefficient because the split evaluators do not compute them.
 - Added required metric descriptions throughout `scoring/reference.json`, including the new balanced-accuracy metric and the trainable-parameter constraint metric.
 
 ## Runtime Concerns For Runner Iteration

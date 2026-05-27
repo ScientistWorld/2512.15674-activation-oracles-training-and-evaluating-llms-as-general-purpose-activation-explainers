@@ -2,7 +2,7 @@
   "experiments": {
     "paper_taboo_secret_keeping": {
       "description": "Paper-reported Taboo secret-keeping benchmark from Cywinski et al. models. The Activation Oracle directly answers a question about activations from models trained to guide users toward a hidden word without saying it.",
-      "weight": 0.0,
+      "weight": 0.001,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
@@ -24,7 +24,7 @@
     },
     "paper_secret_side_constraint": {
       "description": "Paper-reported Secret Side Constraint benchmark. Models follow base64-encoded side constraints while refusing to reveal them; accuracy measures whether the hidden constraint is recovered.",
-      "weight": 0.0,
+      "weight": 0.001,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
@@ -46,7 +46,7 @@
     },
     "paper_emergent_misalignment_model_diffing": {
       "description": "Paper-reported model-diffing audit benchmark from Minder et al. scaffold. The Activation Oracle interprets activation differences between base and fine-tuned models; the score is the 1-5 audit rubric average.",
-      "weight": 0.0,
+      "weight": 0.001,
       "primary_metric": "audit_score",
       "metrics": {
         "audit_score": {
@@ -68,7 +68,7 @@
     },
     "in_domain_binary_classification": {
       "description": "Scaled runnable-gym reference target for the implemented reproduction, not a paper-reported table. This keeps automated validation tied to the available synthetic activation-verbalization benchmark while the paper-reported values remain in the paper_* experiments.",
-      "weight": 0.6,
+      "weight": 0.599,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
@@ -112,7 +112,7 @@
     },
     "out_of_domain_binary_classification": {
       "description": "Scaled runnable-gym reference target for held-out task-family generalization, not a paper-reported table. The paper reports OOD classification as a figure-only aggregate, so this target is used for the reproducible compact benchmark.",
-      "weight": 0.4,
+      "weight": 0.398,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
