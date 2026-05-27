@@ -169,6 +169,7 @@ def score_predictions(gold_rows: dict[str, dict[str, Any]], row_ids: list[str], 
     correct = 0
     covered = 0
     by_task: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    by_label: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     for row_id in row_ids:
         gold = gold_rows[row_id]
         pred = predictions.get(row_id, "")
@@ -177,11 +178,15 @@ def score_predictions(gold_rows: dict[str, dict[str, Any]], row_ids: list[str], 
         correct += int(ok)
         by_task[gold["task"]][0] += int(ok)
         by_task[gold["task"]][1] += 1
+        by_label[gold["answer"]][0] += int(ok)
+        by_label[gold["answer"]][1] += 1
 
     task_accuracies = [correct_task / count for correct_task, count in by_task.values() if count]
+    label_recalls = [correct_label / count for correct_label, count in by_label.values() if count]
     return {
         "accuracy": correct / total if total else 0.0,
         "macro_task_accuracy": sum(task_accuracies) / len(task_accuracies) if task_accuracies else 0.0,
+        "balanced_accuracy": sum(label_recalls) / len(label_recalls) if label_recalls else 0.0,
         "prediction_coverage": covered / total if total else 0.0,
     }
 
