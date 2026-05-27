@@ -22,5 +22,9 @@
 - Confirmed the implementation is the paper's Activation Oracle computation rather than a surrogate, and that `eval/` scores artifact files without importing `method/`.
 - Restored `core_claim_plus` because `scripts/evaluate.sh` and `python3 validate.py --compare` pass and the artifact-backed scores still beat the majority baseline on both target splits.
 
+### [2026-05-27 01:55] - core_claim_plus
+- Expanded the artifact evaluator to report all runnable-gym metrics listed in the scoring contract, including macro task accuracy, balanced accuracy, and prediction coverage.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all pass locally.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

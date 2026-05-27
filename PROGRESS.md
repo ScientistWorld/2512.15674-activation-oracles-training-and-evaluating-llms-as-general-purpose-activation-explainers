@@ -20,11 +20,13 @@
 - `activation_oracle_qwen3_1_7b_lora` on matched in-domain examples with one activation vector: 0.489 in-domain and 0.50 out-of-domain. This shows the single final-token vector is not sufficient in the scaled setup.
 - `activation_oracle_qwen3_1_7b_lora` on the successful three-vector run: 0.833 in-domain and 0.594 out-of-domain. This beats the 0.50 majority baseline on both splits while preserving the 69.73M trainable-parameter LoRA constraint.
 - Final validation with `python3 validate.py --compare` passed all scoring and structure checks.
+- 2026-05-27 packaging pass expanded `scoring/scores.json` to include every runnable-gym metric named in `reference.json`: accuracy, macro task accuracy, balanced accuracy, prediction coverage, and trainable-parameter count.
 
 ## Remaining
 
 - Higher milestones would require expanding toward the paper's larger datasets such as PersonaQA/SPQA, additional public classification benchmarks, or context prediction.
 - The current packaged environment is sufficient for future agents to improve the scaled activation-explanation problem without changing the evaluation contract.
+- A CPU validation job is being submitted to verify the refreshed scoring contract inside the compute container.
 
 ## Issues
 
@@ -39,6 +41,7 @@
 - Job `1024624d-d74` completed the matched-distribution split but still scored below the majority baseline. The method now injects three contiguous activations from the end of each target prompt, preserving the paper's multi-vector input mechanism and giving the oracle access to nearby evidence tokens rather than only the final token.
 - Job `d3d641cb-699` completed the three-vector setup and reached `core_claim_plus`: 0.833 in-domain and 0.594 out-of-domain. This confirms that the earlier failures were caused by an under-informative one-vector scaled setup rather than a broken activation-injection pipeline.
 - Continuation audit found no integrity issues requiring code changes: scores recompute from JSONL artifacts, `eval/` remains independent of `method/`, and `python3 validate.py --compare` passes.
+- The initial aggregate evaluator only wrote accuracy and parameter count even though the target schema also named macro accuracy, balanced accuracy, and prediction coverage. This has been fixed; those values are now computed from predictions rather than inferred from references.
 
 ## Deviations from Paper
 

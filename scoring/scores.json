@@ -4,11 +4,17 @@
       "results": {
         "activation_oracle_qwen3_1_7b_lora": {
           "accuracy": 0.8333333333333334,
-          "num_trainable_parameters_M": 69.730304
+          "balanced_accuracy": 0.8333333333333333,
+          "macro_task_accuracy": 0.8333333333333334,
+          "num_trainable_parameters_M": 69.730304,
+          "prediction_coverage": 1.0
         },
         "majority_yes": {
           "accuracy": 0.5,
-          "num_trainable_parameters_M": 0.0
+          "balanced_accuracy": 0.5,
+          "macro_task_accuracy": 0.5,
+          "num_trainable_parameters_M": 0.0,
+          "prediction_coverage": 1.0
         }
       }
     },
@@ -16,11 +22,17 @@
       "results": {
         "activation_oracle_qwen3_1_7b_lora": {
           "accuracy": 0.59375,
-          "num_trainable_parameters_M": 69.730304
+          "balanced_accuracy": 0.59375,
+          "macro_task_accuracy": 0.59375,
+          "num_trainable_parameters_M": 69.730304,
+          "prediction_coverage": 1.0
         },
         "majority_yes": {
           "accuracy": 0.5,
-          "num_trainable_parameters_M": 0.0
+          "balanced_accuracy": 0.5,
+          "macro_task_accuracy": 0.5,
+          "num_trainable_parameters_M": 0.0,
+          "prediction_coverage": 1.0
         }
       }
     }

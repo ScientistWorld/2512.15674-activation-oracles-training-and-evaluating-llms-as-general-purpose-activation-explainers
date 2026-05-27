@@ -1,6 +1,6 @@
-# Split evaluation complete.
-action: done
+# CPU validation for refreshed scoring contract.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Fixed data/downloads ignore rules so the downloads directory marker is tracked; verified Qwen3-1.7B fetch path and no committed shared paths."
+notes: "Run evaluate.sh, train/test split evaluators, and validate.py --compare after adding full artifact-derived scoring metrics."

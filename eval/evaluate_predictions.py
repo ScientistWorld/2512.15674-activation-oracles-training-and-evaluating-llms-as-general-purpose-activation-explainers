@@ -13,20 +13,30 @@ def yn(text: str) -> str:
 
 
 def score_file(path: Path):
-    total = correct = 0
+    total = correct = covered = 0
     by_task = defaultdict(lambda: [0, 0])
+    by_label = defaultdict(lambda: [0, 0])
     with path.open() as f:
         for line in f:
             row = json.loads(line)
             pred = yn(row.get("prediction", ""))
             gold = row["answer"]
+            covered += int(pred in {"Yes", "No"})
             ok = pred == gold
             total += 1
             correct += int(ok)
             by_task[row["task"]][0] += int(ok)
             by_task[row["task"]][1] += 1
-    acc = correct / total if total else 0.0
-    return acc, {task: c / n for task, (c, n) in sorted(by_task.items())}
+            by_label[gold][0] += int(ok)
+            by_label[gold][1] += 1
+    task_accuracies = [c / n for c, n in by_task.values() if n]
+    label_recalls = [c / n for c, n in by_label.values() if n]
+    return {
+        "accuracy": correct / total if total else 0.0,
+        "macro_task_accuracy": sum(task_accuracies) / len(task_accuracies) if task_accuracies else 0.0,
+        "balanced_accuracy": sum(label_recalls) / len(label_recalls) if label_recalls else 0.0,
+        "prediction_coverage": covered / total if total else 0.0,
+    }
 
 
 def main():
@@ -45,11 +55,13 @@ def main():
     ]:
         results = {}
         if baseline_path.exists():
-            acc, _by_task = score_file(baseline_path)
-            results["majority_yes"] = {"accuracy": acc, "num_trainable_parameters_M": 0.0}
+            metrics = score_file(baseline_path)
+            metrics["num_trainable_parameters_M"] = 0.0
+            results["majority_yes"] = metrics
         if ao_path.exists():
-            acc, _by_task = score_file(ao_path)
-            results["activation_oracle_qwen3_1_7b_lora"] = {"accuracy": acc, "num_trainable_parameters_M": 69.730304}
+            metrics = score_file(ao_path)
+            metrics["num_trainable_parameters_M"] = 69.730304
+            results["activation_oracle_qwen3_1_7b_lora"] = metrics
         if results:
             experiments[experiment] = {"results": results}
 

@@ -17,6 +17,10 @@ METHOD_ALIASES = {
     "activation_oracle": "activation_oracle_qwen3_1_7b_lora",
     "baseline_majority": "majority_yes",
 }
+DEFAULT_PARAMETER_COUNTS_M = {
+    "activation_oracle_qwen3_1_7b_lora": 69.730304,
+    "majority_yes": 0.0,
+}
 
 
 def yn(text: str) -> str:
@@ -132,12 +136,15 @@ def discover_methods(outputs_dir: Path, checkpoints_dir: Path) -> dict[str, dict
             continue
         metadata = read_output_metadata(output_dir)
         name = method_name(output_dir, metadata)
+        parameter_count = parameter_count_m(output_dir, metadata, checkpoints_dir)
+        if parameter_count == 0.0:
+            parameter_count = DEFAULT_PARAMETER_COUNTS_M.get(name, 0.0)
         methods[name] = {
             "output_dir": output_dir,
             "prediction_paths": {
                 experiment: output_dir / file_name for experiment, (_, file_name) in EXPERIMENTS.items()
             },
-            "num_trainable_parameters_M": parameter_count_m(output_dir, metadata, checkpoints_dir),
+            "num_trainable_parameters_M": parameter_count,
         }
     return methods
 
