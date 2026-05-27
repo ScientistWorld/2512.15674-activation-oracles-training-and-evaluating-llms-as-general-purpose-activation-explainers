@@ -2,36 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analyzed and upstream repository cloned into `method/upstream_activation_oracles`.
+- Implemented a compact Activation Oracle reproduction with additive norm-matched injection after layer 1, source activation collection, and LoRA training.
+- Built a method-agnostic evaluator and a balanced majority baseline. The local baseline run scores 0.50 accuracy, confirming the held-out set is not trivially imbalanced.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- `majority_yes` on `heldout_binary_classification`: 0.50 accuracy.
+- Activation Oracle results are pending the submitted GPU job.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU job to verify the Activation Oracle trains and writes predictions.
+- If the method beats the 0.50 baseline, update `MILESTONES.md` to `core_claim`; if it only runs, update to `method_runs` and inspect accuracy.
+- Expand toward PersonaQA or secret-keeping if budget remains.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The full paper setup uses Qwen3-8B/Gemma/Llama and large datasets. This first job uses Qwen3-1.7B and a tracked synthetic held-out classification suite to fit the available budget.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Model scale: paper uses Qwen3-8B for the closest open-source setup; this reproduction uses Qwen3-1.7B because it is already cached and cheaper for a first end-to-end job.
+- Data scale: paper uses SPQA, seven classification datasets, and FineWeb/LMSYS context prediction at about 1M examples. This reproduction starts with a compact tracked classification dataset. The algorithmic steps are preserved; only scale/resources are reduced.

@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The primary experiment is `heldout_binary_classification`.
 
-## Metrics
+Each prediction row must include `task`, `answer`, and `prediction`. The evaluator extracts the first yes/no token from `prediction` and compares it with `answer`. The primary metric is accuracy. The constraint metric is `num_trainable_parameters_M`, used to discourage improvements that simply scale the trainable model size.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Run:
 
-## Baselines and Targets
+```bash
+bash scripts/evaluate.sh
+```
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The script writes `scoring/scores.json`. It does not import from `method/` and can score any future method that writes compatible outputs to `outputs/activation_oracle/predictions.jsonl`.

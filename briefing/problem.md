@@ -1,17 +1,7 @@
-# Problem Definition
+# Problem
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Build a system that can answer natural-language questions about information encoded in a language model's hidden activations. The evaluator supplies target text, a question about that text, and a required answer format. A method must produce the answer by using the target model's internal activation vectors as an input signal.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The compact benchmark in this workspace uses balanced held-out binary classification tasks. The target prompt contains the evidence, while the question asks for a yes/no property such as language or entity mention. The held-out task families are not used in training.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Success is measured by accuracy on the held-out yes/no questions, with model-change size tracked as a constraint. Evaluation reads prediction artifacts only, so future methods can replace the implementation as long as they write the same JSONL prediction format.

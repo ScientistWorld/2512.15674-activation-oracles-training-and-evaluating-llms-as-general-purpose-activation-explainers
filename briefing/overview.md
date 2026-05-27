@@ -1,14 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+Activation Oracles train an LLM to accept hidden activations as an extra input modality and answer questions about them in text. The paper finds that diversified activation-verbalization training improves out-of-distribution interpretability tasks, including held-out classification, secret recovery, PersonaQA, and model diffing.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This reproduction starts with a compact held-out classification gym using the same activation injection and LoRA training mechanism on a smaller Qwen3 model.

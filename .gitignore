@@ -80,6 +80,7 @@ shared/
 
 # Credentials — never commit
 .git-credentials
+.git-shims/
 .env
 .envrc
 .claude/
@@ -169,6 +170,9 @@ mcr_cache/
 # Git bundles (often multi-GB)
 *.bundle
 *.bundle.lock
+
+# Upstream reference clone is useful locally but contains large datasets.
+method/upstream_activation_oracles/
 
 # Experiment tracking
 wandb/
