@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Run the initial Qwen3-1.7B Activation Oracle LoRA training/evaluation smoke job. If it completes, inspect scores for method_runs or core_claim."
+notes: "Retry GPU smoke job after fixing python/python3 script failure; runs 40 LoRA steps and evaluation to establish method_runs."
