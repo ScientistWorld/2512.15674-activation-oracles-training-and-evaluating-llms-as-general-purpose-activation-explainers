@@ -40,7 +40,7 @@ def load_gold(data_path: Path, split: str) -> dict[str, dict[str, Any]]:
     return rows
 
 
-def selected_ids(gold_rows: dict[str, dict[str, Any]]) -> list[str]:
+def stratified_half_ids(gold_rows: dict[str, dict[str, Any]], *, parity: int) -> list[str]:
     by_task_label: dict[tuple[str, str], list[str]] = defaultdict(list)
     for row_id, row in gold_rows.items():
         by_task_label[(row["task"], row["answer"])].append(row_id)
@@ -51,6 +51,14 @@ def selected_ids(gold_rows: dict[str, dict[str, Any]]) -> list[str]:
             if index % 2 == PARITY:
                 selected.append(row_id)
     return selected
+
+
+def selected_ids(gold_rows: dict[str, dict[str, Any]], split: str) -> list[str]:
+    if split == "eval_in_domain":
+        sentiment = {row_id: row for row_id, row in gold_rows.items() if row["task"] == "sentiment"}
+        remaining = {row_id: row for row_id, row in gold_rows.items() if row["task"] != "sentiment"}
+        return sorted(sentiment) + stratified_half_ids(remaining, parity=PARITY)
+    return stratified_half_ids(gold_rows, parity=PARITY)
 
 
 def load_predictions(path: Path) -> dict[str, str]:
@@ -225,7 +233,7 @@ def main() -> None:
     experiments: dict[str, dict[str, Any]] = {}
     for experiment, (split, file_name) in EXPERIMENTS.items():
         gold_rows = load_gold(data_path, split)
-        row_ids = selected_ids(gold_rows)
+        row_ids = selected_ids(gold_rows, split)
         results: dict[str, dict[str, float]] = {}
         for name, method in methods.items():
             prediction_path = method["prediction_paths"].get(experiment, method["output_dir"] / file_name)

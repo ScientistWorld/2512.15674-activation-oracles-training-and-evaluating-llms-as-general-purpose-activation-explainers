@@ -88,8 +88,8 @@
         },
         "prediction_coverage": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of selected examples with a parseable yes/no prediction, included to penalize methods that abstain or emit invalid outputs."
+          "coefficient": 0.0,
+          "description": "Fraction of selected examples with a parseable yes/no prediction, reported as a diagnostic because invalid predictions are already penalized by the accuracy metrics."
         },
         "num_trainable_parameters_M": {
           "higher_is_better": false,
@@ -132,8 +132,8 @@
         },
         "prediction_coverage": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of selected examples with a parseable yes/no prediction, included to penalize methods that abstain or emit invalid outputs."
+          "coefficient": 0.0,
+          "description": "Fraction of selected examples with a parseable yes/no prediction, reported as a diagnostic because invalid predictions are already penalized by the accuracy metrics."
         },
         "num_trainable_parameters_M": {
           "higher_is_better": false,

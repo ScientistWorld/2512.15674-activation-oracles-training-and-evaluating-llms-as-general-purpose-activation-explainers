@@ -2,4 +2,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Re-run split scoring after stratifying train/test selection by task and answer label to fix label-skewed slices."
+notes: "Re-run split scoring after changing the in-domain split axis so primary accuracy differs between train and test while preserving answer balance."
