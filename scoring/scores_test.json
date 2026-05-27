@@ -3,9 +3,9 @@
     "in_domain_binary_classification": {
       "results": {
         "activation_oracle_qwen3_1_7b_lora": {
-          "accuracy": 0.8333333333333334,
-          "balanced_accuracy": 0.8333333333333333,
-          "macro_task_accuracy": 0.8333333333333334,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.75,
+          "macro_task_accuracy": 0.75,
           "num_trainable_parameters_M": 69.730304,
           "prediction_coverage": 1.0
         },
