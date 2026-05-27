@@ -23,4 +23,4 @@
 - Restored `core_claim_plus` because `scripts/evaluate.sh` and `python3 validate.py --compare` pass and the artifact-backed scores still beat the majority baseline on both target splits.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The workspace implements the paper's actual Activation Oracle algorithm and validates it on a compact but non-trivial benchmark. Remaining paper results require substantially larger datasets/models or external fine-tuned audit suites.
+- Completed at milestone `core_claim_plus`.

@@ -129,12 +129,40 @@ The script writes `scoring/scores.json`. It does not import from `method/` and c
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 9 total (5 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-27 00:16] - method_runs
+- Implemented and smoke-tested the paper's core Activation Oracle computation: target residual activation collection, additive norm-matched injection after oracle layer 1, and LoRA training on all linear modules.
+- First GPU runs exposed setup, layer-discovery, device-placement, and generation-cache issues; each was fixed while preserving the paper's algorithm.
+
+### [2026-05-27 01:08] - core_claim
+- Completed an end-to-end GPU run on the scaled Qwen3-1.7B activation-verbalization benchmark.
+- The trained Activation Oracle beat the balanced majority baseline on held-out in-domain binary classification while reporting the LoRA trainable-parameter constraint.
+
+### [2026-05-27 01:23] - core_claim_plus
+- Verified the successful three-vector run: Activation Oracle reached 0.833 in-domain accuracy and 0.594 out-of-domain accuracy versus 0.50 for the majority baseline.
+- `python3 validate.py --compare` passes import separation, evaluator-output, and shared-path checks.
+- Higher milestones would require larger public datasets or paper-specific fine-tuned audit models beyond this compact packaged reproduction.
+
+### [2026-05-27 01:26] - core_claim_plus
+- Continuation audit rechecked method, evaluation, scoring docs, scripts, and environment after the milestone reset.
+- Confirmed the implementation is the paper's Activation Oracle computation rather than a surrogate, and that `eval/` scores artifact files without importing `method/`.
+- Restored `core_claim_plus` because `scripts/evaluate.sh` and `python3 validate.py --compare` pass and the artifact-backed scores still beat the majority baseline on both target splits.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
