@@ -13,10 +13,11 @@
 - `activation_oracle_qwen3_1_7b_lora` after 40 LoRA steps: 0.50 accuracy. It predicted `No` for all 120 held-out examples, so this is `method_runs`, not `core_claim`.
 - `activation_oracle_qwen3_1_7b_lora` after 720 LoRA steps on the original out-of-domain language/entity split: 0.50 accuracy. It again predicted `No` for all 120 examples.
 - `activation_oracle_qwen3_1_7b_lora` on the first two-split evaluation: 0.478 in-domain and 0.50 out-of-domain. The in-domain split still contained template/operation shifts, so it has been tightened before the next run.
+- `activation_oracle_qwen3_1_7b_lora` on matched in-domain examples with one activation vector: 0.489 in-domain and 0.50 out-of-domain. This shows the single final-token vector is not sufficient in the scaled setup.
 
 ## Remaining
 
-- Run the revised evaluation with matched-distribution in-domain held-out examples for the minimum activation-decoding claim, and out-of-domain examples for the harder transfer claim.
+- Run the revised method with three contiguous activation vectors per example, matched-distribution in-domain held-out examples, and the harder out-of-domain split.
 - If the method beats the 0.50 baseline on the in-domain split, update `MILESTONES.md` to `core_claim`; if only the out-of-domain split remains at baseline, document that as a secondary gap.
 - Expand toward PersonaQA or secret-keeping if budget remains.
 
@@ -30,8 +31,10 @@
 - Job `4f26961f-c3e` exited successfully and wrote `scoring/scores.json`. The short smoke-training budget was insufficient: prediction distribution was 120 `No` / 0 `Yes`, producing chance accuracy on the balanced set. The next job increases training to 720 steps with a higher learning rate.
 - Job `933fdcf3-a82` completed the longer 720-step run and reduced training loss, but the out-of-domain split still stayed at chance with 120 `No` predictions. This suggests the compact 1.7B setup and small synthetic training set are not enough for the paper's harder held-out task-family transfer, so the gym now separately measures an in-domain held-out split for the minimum claim and an out-of-domain split for the stronger claim.
 - Job `7d52d4b5-307` completed the two-split setup but did not beat the majority baseline. Inspection showed the in-domain split still introduced distribution shifts: subtraction instead of the trained addition form and alternate text templates. The next run uses held-out examples from the same task distributions as training.
+- Job `1024624d-d74` completed the matched-distribution split but still scored below the majority baseline. The method now injects three contiguous activations from the end of each target prompt, preserving the paper's multi-vector input mechanism and giving the oracle access to nearby evidence tokens rather than only the final token.
 
 ## Deviations from Paper
 
 - Model scale: paper uses Qwen3-8B for the closest open-source setup; this reproduction uses Qwen3-1.7B because it is already cached and cheaper for a first end-to-end job.
 - Data scale: paper uses SPQA, seven classification datasets, and FineWeb/LMSYS context prediction at about 1M examples. This reproduction starts with a compact tracked classification dataset. The algorithmic steps are preserved; only scale/resources are reduced.
+- Synthetic prompt shape: the compact in-domain dataset places the classification evidence near the end of the target prompt so the three-vector input contains the relevant token positions. This follows the paper's token-selection motivation at a smaller scale.

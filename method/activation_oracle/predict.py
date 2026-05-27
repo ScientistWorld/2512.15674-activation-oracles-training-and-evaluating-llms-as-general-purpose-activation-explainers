@@ -33,6 +33,7 @@ def main():
     p.add_argument("--output", default="outputs/activation_oracle/predictions_in_domain.jsonl")
     p.add_argument("--split", default="eval_in_domain")
     p.add_argument("--max-new-tokens", type=int, default=4, help="Kept for CLI compatibility; binary decoding uses one forward pass.")
+    p.add_argument("--num-vectors", type=int, default=3)
     args = p.parse_args()
 
     out = Path(args.output)
@@ -59,13 +60,15 @@ def main():
             target = tokenizer(ex["target_prompt"], return_tensors="pt", truncation=True, max_length=96).to(device)
             with model.disable_adapter():
                 acts = collect_residual_activations(model, target.input_ids, target.attention_mask, source_layer)
-            length = int(target.attention_mask.sum().item()) - 1
-            vector = acts[:, length : length + 1, :].to(device)
-            prompt = f"Layer 50: {PLACEHOLDER} {ex['oracle_question']} Answer:"
+            length = int(target.attention_mask.sum().item())
+            start = max(0, length - args.num_vectors)
+            token_positions = torch.arange(start, start + args.num_vectors, device=acts.device).clamp(max=length - 1)
+            vector = acts[:, token_positions, :].to(device)
+            prompt = f"Layer 50: {PLACEHOLDER * args.num_vectors} {ex['oracle_question']} Answer:"
             oracle = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(device)
             positions = [i for i, tok in enumerate(oracle.input_ids[0].tolist()) if tok == placeholder_token_id]
-            if not positions:
-                raise ValueError(f"Oracle prompt does not contain placeholder token {placeholder_token_id}: {prompt!r}")
+            if len(positions) != args.num_vectors:
+                raise ValueError(f"Oracle prompt has {len(positions)} placeholders, expected {args.num_vectors}: {prompt!r}")
             spec = InjectionSpec(vectors=vector, positions=torch.tensor([positions], device=device))
             with torch.no_grad(), additive_norm_matched_injection(model, spec, injection_layer=1):
                 logits = model(**oracle, use_cache=False).logits[0, -1]

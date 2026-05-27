@@ -39,9 +39,8 @@ def all_linear_module_names(model) -> list[str]:
     return sorted(names)
 
 
-def make_item(ex, tokenizer, max_target_len: int = 8):
-    k = 1
-    oracle_prefix = f"Layer {ex['layer_percent']}: {PLACEHOLDER} {ex['oracle_question']} Answer:"
+def make_item(ex, tokenizer, num_vectors: int, max_target_len: int = 8):
+    oracle_prefix = f"Layer {ex['layer_percent']}: {PLACEHOLDER * num_vectors} {ex['oracle_question']} Answer:"
     answer = " " + ex["answer"]
     prompt_ids = tokenizer(oracle_prefix, add_special_tokens=False).input_ids
     answer_ids = tokenizer(answer, add_special_tokens=False).input_ids[:max_target_len]
@@ -50,8 +49,8 @@ def make_item(ex, tokenizer, max_target_len: int = 8):
     target = tokenizer(ex["target_prompt"], return_tensors="pt", truncation=True, max_length=96)
     placeholder_token_id = tokenizer(PLACEHOLDER, add_special_tokens=False).input_ids[-1]
     positions = [i for i, tok in enumerate(input_ids) if tok == placeholder_token_id]
-    if len(positions) != k:
-        raise ValueError(f"expected one placeholder in {oracle_prefix!r}, got {positions}")
+    if len(positions) != num_vectors:
+        raise ValueError(f"expected {num_vectors} placeholders in {oracle_prefix!r}, got {positions}")
     return {
         "input_ids": input_ids,
         "labels": labels,
@@ -108,6 +107,7 @@ def main():
     p.add_argument("--batch-size", type=int, default=2)
     p.add_argument("--lr", type=float, default=1e-5)
     p.add_argument("--max-steps", type=int, default=240)
+    p.add_argument("--num-vectors", type=int, default=3)
     p.add_argument("--seed", type=int, default=17)
     args = p.parse_args()
 
@@ -133,7 +133,7 @@ def main():
     model.print_trainable_parameters()
 
     raw = load_jsonl(Path(args.data))
-    train = [make_item(ex, tokenizer) for ex in expand_training_examples(raw, args.seed)]
+    train = [make_item(ex, tokenizer, args.num_vectors) for ex in expand_training_examples(raw, args.seed)]
     rng = random.Random(args.seed)
     rng.shuffle(train)
     loader = DataLoader(train, batch_size=args.batch_size, shuffle=False, collate_fn=lambda b: collate(b, tokenizer.pad_token_id))
@@ -153,7 +153,7 @@ def main():
             batch = {k: v.to(device) for k, v in batch.items()}
             # Group by source layer so each target forward has one hook.
             vectors = torch.empty(
-                (batch["input_ids"].shape[0], 1, model.config.hidden_size), device=device, dtype=dtype
+                (batch["input_ids"].shape[0], args.num_vectors, model.config.hidden_size), device=device, dtype=dtype
             )
             with model.disable_adapter():
                 for pct in [25, 50, 75]:
@@ -167,11 +167,15 @@ def main():
                         batch["target_mask"][idxs],
                         layer_idx,
                     )
-                    lengths = batch["target_mask"][idxs].sum(dim=1) - 1
                     act_device = acts.device
-                    row_idx = torch.arange(len(idxs), device=act_device)
-                    selected = acts[row_idx, lengths.to(act_device), :].to(device=device, dtype=dtype)
-                    vectors[idxs, 0, :] = selected
+                    selected_rows = []
+                    lengths = batch["target_mask"][idxs].sum(dim=1).to(act_device)
+                    for row_i, seq_len in enumerate(lengths.tolist()):
+                        start = max(0, seq_len - args.num_vectors)
+                        token_positions = torch.arange(start, start + args.num_vectors, device=act_device).clamp(max=seq_len - 1)
+                        selected_rows.append(acts[row_i, token_positions, :])
+                    selected = torch.stack(selected_rows, dim=0).to(device=device, dtype=dtype)
+                    vectors[idxs, :, :] = selected
 
             spec = InjectionSpec(vectors=vectors, positions=batch["placeholder_positions"])
             with additive_norm_matched_injection(model, spec, injection_layer=1):

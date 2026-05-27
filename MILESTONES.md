@@ -38,5 +38,9 @@
 - Job `7d52d4b5-307` completed the two-split evaluation. It scored 0.478 on the first in-domain split and 0.50 on the out-of-domain split, so `core_claim` is still not reached.
 - Tightened the in-domain split so held-out examples match the training task distributions rather than introducing subtraction and alternate templates.
 
+### [2026-05-27 01:20] - method_runs
+- Job `1024624d-d74` scored 0.489 on the matched in-domain split and 0.50 on the out-of-domain split, still below the majority baseline.
+- Updated the method to inject three contiguous target activations rather than one final-token activation, matching the paper's multi-vector input setting more closely and exposing the evidence tokens in the compact dataset.
+
 ## Stop Justification
 - Not stopped.

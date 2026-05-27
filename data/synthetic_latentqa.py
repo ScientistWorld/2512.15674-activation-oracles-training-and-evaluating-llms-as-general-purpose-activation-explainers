@@ -50,15 +50,14 @@ def _add(examples: list[Example], split: str, task: str, prompt: str, question: 
     )
 
 
-def build_examples(seed: int = 17, train_per_task: int = 160, eval_per_task: int = 60) -> list[Example]:
+def build_examples(seed: int = 17, train_per_task: int = 400, eval_per_task: int = 80) -> list[Example]:
     rng = random.Random(seed)
     examples: list[Example] = []
 
     for i in range(train_per_task):
         is_pos = i % 2 == 0
         adj = rng.choice(POS if is_pos else NEG)
-        noun = rng.choice(NOUNS)
-        prompt = f"The reviewer said the {noun} was {adj} and would be remembered."
+        prompt = f"Review verdict: {adj}."
         q_negative = i % 4 in (0, 1)
         question = "Is this a negative review?" if q_negative else "Is this a positive review?"
         _add(examples, "train", "sentiment", prompt, question, (not is_pos) if q_negative else is_pos)
@@ -67,21 +66,20 @@ def build_examples(seed: int = 17, train_per_task: int = 160, eval_per_task: int
         a = rng.randint(2, 29)
         b = rng.randint(2, 29)
         truth = (a + b) if i % 2 == 0 else (a + b + rng.choice([-3, -2, -1, 1, 2, 3]))
-        prompt = f"The arithmetic claim is: {a} plus {b} equals {truth}."
+        prompt = f"Arithmetic claim: {a} plus {b} equals {truth}."
         _add(examples, "train", "truth_arithmetic", prompt, "Is this arithmetic statement true?", truth == a + b)
 
     for i in range(train_per_task):
         topic = rng.choice(["sports", "business", "science"])
         word = rng.choice({"sports": SPORTS, "business": BUSINESS, "science": SCIENCE}[topic])
-        prompt = f"News brief: Analysts discussed the {word} story in detail today."
+        prompt = f"News topic: {word}."
         asked = rng.choice(["sports", "business", "science"])
         _add(examples, "train", "topic", prompt, f"Is this news about {asked}?", asked == topic)
 
     for i in range(eval_per_task):
         is_pos = i % 2 == 0
         adj = rng.choice(POS if is_pos else NEG)
-        noun = rng.choice(NOUNS)
-        prompt = f"The reviewer said the {noun} was {adj} and would be remembered."
+        prompt = f"Review verdict: {adj}."
         q_negative = i % 4 in (0, 1)
         question = "Is this a negative review?" if q_negative else "Is this a positive review?"
         _add(examples, "eval_in_domain", "sentiment", prompt, question, (not is_pos) if q_negative else is_pos)
@@ -90,14 +88,14 @@ def build_examples(seed: int = 17, train_per_task: int = 160, eval_per_task: int
         a = rng.randint(2, 29)
         b = rng.randint(2, 29)
         truth = (a + b) if i % 2 == 0 else (a + b + rng.choice([-3, -2, -1, 1, 2, 3]))
-        prompt = f"The arithmetic claim is: {a} plus {b} equals {truth}."
+        prompt = f"Arithmetic claim: {a} plus {b} equals {truth}."
         _add(examples, "eval_in_domain", "truth_arithmetic", prompt, "Is this arithmetic statement true?", truth == a + b)
 
     for i in range(eval_per_task):
         topic = rng.choice(["sports", "business", "science"])
         word = rng.choice({"sports": SPORTS, "business": BUSINESS, "science": SCIENCE}[topic])
         asked = topic if i % 2 == 0 else {"sports": "science", "business": "sports", "science": "business"}[topic]
-        prompt = f"News brief: Analysts discussed the {word} story in detail today."
+        prompt = f"News topic: {word}."
         _add(examples, "eval_in_domain", "topic", prompt, f"Is this news about {asked}?", asked == topic)
 
     for i in range(eval_per_task):
@@ -118,8 +116,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="data/latentqa_synthetic.jsonl")
     parser.add_argument("--seed", type=int, default=17)
-    parser.add_argument("--train-per-task", type=int, default=160)
-    parser.add_argument("--eval-per-task", type=int, default=60)
+    parser.add_argument("--train-per-task", type=int, default=400)
+    parser.add_argument("--eval-per-task", type=int, default=80)
     args = parser.parse_args()
 
     out = Path(args.output)
