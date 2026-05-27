@@ -2,4 +2,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing saved method outputs/checkpoint metadata; populate split scores."
+notes: "Re-run split scoring after stratifying train/test selection by task and answer label to fix label-skewed slices."

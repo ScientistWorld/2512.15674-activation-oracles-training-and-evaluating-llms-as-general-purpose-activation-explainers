@@ -41,13 +41,13 @@ def load_gold(data_path: Path, split: str) -> dict[str, dict[str, Any]]:
 
 
 def selected_ids(gold_rows: dict[str, dict[str, Any]]) -> list[str]:
-    by_task: dict[str, list[str]] = defaultdict(list)
+    by_task_label: dict[tuple[str, str], list[str]] = defaultdict(list)
     for row_id, row in gold_rows.items():
-        by_task[row["task"]].append(row_id)
+        by_task_label[(row["task"], row["answer"])].append(row_id)
 
     selected: list[str] = []
-    for task in sorted(by_task):
-        for index, row_id in enumerate(sorted(by_task[task])):
+    for key in sorted(by_task_label):
+        for index, row_id in enumerate(sorted(by_task_label[key])):
             if index % 2 == PARITY:
                 selected.append(row_id)
     return selected
