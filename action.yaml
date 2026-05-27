@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry GPU smoke job after fixing Qwen/PEFT layer discovery; runs 40 LoRA steps and evaluation to establish method_runs."
+notes: "Retry GPU smoke job after disabling auto device sharding; runs 40 LoRA steps and evaluation to establish method_runs."
