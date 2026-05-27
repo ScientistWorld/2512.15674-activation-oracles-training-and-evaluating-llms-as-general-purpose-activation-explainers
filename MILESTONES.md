@@ -31,5 +31,10 @@
 - Added the missing paper-reported User Gender secret-keeping reference values and exact paper baseline values for the paper-only context experiments.
 - Rechecked the artifact-backed scoring contract after cleanup.
 
+### [2026-05-27 02:05] - core_claim_plus
+- Final verification confirmed method/problem separation, evaluator independence, train/test script wiring, self-contained downloads, and artifact-backed scoring.
+- Tightened one paper reference value from rounded 0.04 to 0.041 and reworded the research-direction note to stay method-safe for from-scratch agents.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all checks pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

@@ -14,7 +14,7 @@
       "results": {
         "best_white_box_baseline": {
           "type": "baseline",
-          "accuracy": 0.04
+          "accuracy": 0.041
         },
         "best_black_box_baseline": {
           "type": "baseline",

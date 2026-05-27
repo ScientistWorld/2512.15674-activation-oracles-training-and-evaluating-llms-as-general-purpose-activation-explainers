@@ -2,19 +2,19 @@
 
 ## Initial Assessment
 
-The workspace started at `core_claim_plus` with reproduced artifact-backed scores for the compact activation-conditioned yes/no benchmark. The claimed milestone was justified: the method outputs beat the majority baseline on both implemented splits, and the method code implements the paper's activation-collection, injection, and oracle-training procedure rather than a surrogate.
+The workspace started at `core_claim_plus` with reproduced artifact-backed scores for the compact activation-conditioned yes/no benchmark. The claimed milestone is justified: the method outputs beat the majority baseline on both implemented splits, and the method code implements the paper's activation collection, injection, and oracle training procedure rather than a surrogate.
 
 ## Issues Found
 
-- Minor: the top-level evaluator defaulted to the reproduced method's output paths, which made the documented scoring interface less reusable for future methods.
-- Minor: `briefing/evaluation.md` described those method-specific default paths instead of the generic output contract.
-- Cosmetic: `scoring/EXPERIMENTS.md` used wording that could be read as hinting at the reproduced method rather than only describing the experiment goal.
+- Minor: `scoring/reference.json` rounded the paper's Taboo best white-box baseline to `0.04`; the paper table reports `0.041`.
+- Cosmetic: `scoring/DIRECTION.md` named the bundled method family more directly than necessary for a high-level direction document.
+- Cosmetic: `README.md` and `manifest.json` are pre-existing modified system-managed root files. I did not alter or revert them.
 
 ## Fixes Applied
 
-- Updated `eval/evaluate_predictions.py` to scan `outputs/<method_id>/` directories and score any method that writes `predictions_in_domain.jsonl` and/or `predictions_ood.jsonl`. Explicit path arguments remain available for compatibility.
-- Updated `briefing/evaluation.md` to describe the method-agnostic output layout and optional metadata fields.
-- Rephrased `scoring/EXPERIMENTS.md` so it describes the benchmark goal without naming the reproduced mechanism.
+- Updated the Taboo best white-box paper reference value to `0.041`.
+- Reworded `scoring/DIRECTION.md` to describe the allowed activation-verbalization research family without naming the packaged method.
+- Verified the Hugging Face model source used by `scripts/download.sh` resolves successfully, and re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`.
 
 ## Final Judgment
 
