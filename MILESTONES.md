@@ -48,4 +48,4 @@
 - Updated `scripts/reproduce.sh` to run the successful hyperparameter configuration end to end.
 
 ## Stop Justification
-- Reproduction environment reaches `core_claim_plus`: the paper's activation collection, additive norm-matched injection, and LoRA oracle training pipeline works on the minimum held-out setting and a harder additional split.
+- Completed at milestone `core_claim_plus`.
