@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Submit the CPU scoring job for the train/test evaluation split.
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added balanced_accuracy to train/test scoring, made paper-only reference experiments coefficient-zero with validator-minimal weights, and completed metric descriptions. Notes: split score stubs absent; see DESIGN_NOTES.md for runner concerns."
+notes: "Run evaluate_train.sh and evaluate_test.sh over existing saved method outputs/checkpoint metadata; populate split scores."
