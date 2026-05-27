@@ -21,6 +21,7 @@
 
 - The full paper setup uses Qwen3-8B/Gemma/Llama and large datasets. This first job uses Qwen3-1.7B and a tracked synthetic held-out classification suite to fit the available budget.
 - Job `7ffc65cf-f88` failed before method execution because the container exposed `python3` but not `python`. Scripts now use `PYTHON_BIN=${PYTHON_BIN:-python3}`, and `environment/container.def` installs `python-is-python3`.
+- Job `182ec820-814` loaded Qwen3-1.7B and initialized the LoRA adapter, then failed before the first optimization step because the hook helper did not find Qwen's nested `.model.layers`. `method/activation_oracle/ao_model.py` now searches PEFT and HF wrapper layouts.
 
 ## Deviations from Paper
 

@@ -44,10 +44,7 @@ def main():
         details["majority_yes_by_task"] = by_task
     if Path(args.ao).exists():
         acc, by_task = score_file(Path(args.ao))
-        # Qwen3-1.7B LoRA rank-64 all-linear adapters have trainable params but
-        # the constraint here is that the base model is fixed and only a compact
-        # adapter may change. Exact value is written by PEFT logs, not eval.
-        results["activation_oracle_qwen3_1_7b_lora"] = {"accuracy": acc, "num_trainable_parameters_M": 120.0}
+        results["activation_oracle_qwen3_1_7b_lora"] = {"accuracy": acc, "num_trainable_parameters_M": 69.730304}
         details["activation_oracle_by_task"] = by_task
 
     scores = {

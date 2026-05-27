@@ -20,8 +20,19 @@ def layer_percent_to_index(num_layers: int, percent: int) -> int:
 
 
 def model_layers(model):
-    core = getattr(model, "model", model)
-    return core.layers
+    """Return the transformer block list for HF causal LMs and PEFT wrappers."""
+    candidates = [
+        model,
+        getattr(model, "model", None),
+        getattr(getattr(model, "model", None), "model", None),
+        getattr(model, "base_model", None),
+        getattr(getattr(model, "base_model", None), "model", None),
+        getattr(getattr(getattr(model, "base_model", None), "model", None), "model", None),
+    ]
+    for candidate in candidates:
+        if candidate is not None and hasattr(candidate, "layers"):
+            return candidate.layers
+    raise AttributeError(f"Could not locate transformer layers on {type(model).__name__}")
 
 
 def collect_residual_activations(model, input_ids, attention_mask, layer_index: int) -> torch.Tensor:

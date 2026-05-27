@@ -23,7 +23,7 @@
         "activation_oracle_qwen3_1_7b_lora": {
           "type": "proposed",
           "accuracy": 0.6,
-          "num_trainable_parameters_M": 120.0
+          "num_trainable_parameters_M": 69.730304
         }
       }
     }

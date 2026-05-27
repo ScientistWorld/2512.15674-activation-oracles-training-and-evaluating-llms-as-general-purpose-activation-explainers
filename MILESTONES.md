@@ -13,5 +13,9 @@
 - Job `7ffc65cf-f88` failed before training with `python: command not found`.
 - Patched scripts to call `python3` by default and updated the container definition to install the `python` alias.
 
+### [2026-05-27 00:33] - none
+- Job `182ec820-814` loaded the model and LoRA adapter but failed before training because the activation hook helper assumed a direct `.layers` attribute.
+- Patched layer discovery for Qwen/HuggingFace/PEFT wrapper layouts.
+
 ## Stop Justification
 - Not stopped.
