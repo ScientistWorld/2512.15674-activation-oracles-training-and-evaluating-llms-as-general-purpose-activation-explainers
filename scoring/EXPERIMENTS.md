@@ -1,6 +1,6 @@
 # Experiments
 
-The paper's exact reported reference values are kept in `scoring/reference.json`. The experiments below are the reproducible scaled gym currently implemented in this workspace: they test the same activation-verbalization mechanism on a compact tracked dataset so future agents can iterate without needing the paper's full model and dataset budget.
+The paper's exact reported reference values are kept in `scoring/reference.json`. The experiments below are the reproducible scaled gym currently implemented in this workspace: they test whether hidden-state information supports yes/no question answering on a compact tracked dataset so future agents can iterate without needing the paper's full model and dataset budget.
 
 ## in_domain_binary_classification
 

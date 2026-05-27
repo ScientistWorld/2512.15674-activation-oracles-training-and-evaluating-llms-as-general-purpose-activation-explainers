@@ -5,6 +5,20 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
+
+EXPERIMENTS = {
+    "in_domain_binary_classification": "predictions_in_domain.jsonl",
+    "out_of_domain_binary_classification": "predictions_ood.jsonl",
+}
+METHOD_ALIASES = {
+    "activation_oracle": "activation_oracle_qwen3_1_7b_lora",
+    "baseline_majority": "majority_yes",
+}
+DEFAULT_PARAMETER_COUNTS_M = {
+    "activation_oracle_qwen3_1_7b_lora": 69.730304,
+    "majority_yes": 0.0,
+}
 
 
 def yn(text: str) -> str:
@@ -12,7 +26,91 @@ def yn(text: str) -> str:
     return m.group(1).title() if m else ""
 
 
-def score_file(path: Path):
+def read_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_output_metadata(output_dir: Path) -> dict[str, Any]:
+    for name in ("metadata.json", "method_metadata.json", "metrics.json"):
+        metadata = read_json(output_dir / name)
+        if metadata:
+            return metadata
+    return {}
+
+
+def method_name(output_dir: Path, metadata: dict[str, Any]) -> str:
+    for key in ("method_name", "name", "scoring_name"):
+        value = metadata.get(key)
+        if isinstance(value, str) and value:
+            return value
+    return METHOD_ALIASES.get(output_dir.name, output_dir.name)
+
+
+def parameter_count_m(output_dir: Path, metadata: dict[str, Any]) -> float:
+    for key in ("num_trainable_parameters_M", "trainable_parameters_m", "parameter_count_m"):
+        value = metadata.get(key)
+        if isinstance(value, (int, float)):
+            return float(value)
+
+    name = method_name(output_dir, metadata)
+    if name in DEFAULT_PARAMETER_COUNTS_M:
+        return DEFAULT_PARAMETER_COUNTS_M[name]
+    lowered = output_dir.name.lower()
+    if "baseline" in lowered or "majority" in lowered:
+        return 0.0
+    return 0.0
+
+
+def discover_methods(outputs_dir: Path) -> dict[str, dict[str, Any]]:
+    methods: dict[str, dict[str, Any]] = {}
+    if not outputs_dir.exists():
+        return methods
+    for output_dir in sorted(path for path in outputs_dir.iterdir() if path.is_dir()):
+        if not any((output_dir / file_name).exists() for file_name in EXPERIMENTS.values()):
+            continue
+        metadata = read_output_metadata(output_dir)
+        name = method_name(output_dir, metadata)
+        methods[name] = {
+            "output_dir": output_dir,
+            "prediction_paths": {
+                experiment: output_dir / file_name for experiment, file_name in EXPERIMENTS.items()
+            },
+            "num_trainable_parameters_M": parameter_count_m(output_dir, metadata),
+        }
+    return methods
+
+
+def add_explicit_prediction_paths(
+    methods: dict[str, dict[str, Any]],
+    *,
+    method: str,
+    in_domain: str | None,
+    ood: str | None,
+    num_trainable_parameters_m: float,
+) -> None:
+    provided = {
+        "in_domain_binary_classification": Path(in_domain) if in_domain else None,
+        "out_of_domain_binary_classification": Path(ood) if ood else None,
+    }
+    if not any(provided.values()):
+        return
+    current = methods.setdefault(
+        method,
+        {
+            "output_dir": Path("."),
+            "prediction_paths": {},
+            "num_trainable_parameters_M": num_trainable_parameters_m,
+        },
+    )
+    current["num_trainable_parameters_M"] = num_trainable_parameters_m
+    for experiment, path in provided.items():
+        if path is not None:
+            current["prediction_paths"][experiment] = path
+
+
+def score_file(path: Path) -> dict[str, float]:
     total = correct = covered = 0
     by_task = defaultdict(lambda: [0, 0])
     by_label = defaultdict(lambda: [0, 0])
@@ -39,29 +137,42 @@ def score_file(path: Path):
     }
 
 
-def main():
+def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--ao-in-domain", default="outputs/activation_oracle/predictions_in_domain.jsonl")
-    p.add_argument("--baseline-in-domain", default="outputs/baseline_majority/predictions_in_domain.jsonl")
-    p.add_argument("--ao-ood", default="outputs/activation_oracle/predictions_ood.jsonl")
-    p.add_argument("--baseline-ood", default="outputs/baseline_majority/predictions_ood.jsonl")
+    p.add_argument("--outputs-dir", default="outputs")
+    p.add_argument("--ao-in-domain", default=None)
+    p.add_argument("--baseline-in-domain", default=None)
+    p.add_argument("--ao-ood", default=None)
+    p.add_argument("--baseline-ood", default=None)
     p.add_argument("--scores", default="scoring/scores.json")
     args = p.parse_args()
 
-    experiments = {}
-    for experiment, baseline_path, ao_path in [
-        ("in_domain_binary_classification", Path(args.baseline_in_domain), Path(args.ao_in_domain)),
-        ("out_of_domain_binary_classification", Path(args.baseline_ood), Path(args.ao_ood)),
-    ]:
-        results = {}
-        if baseline_path.exists():
-            metrics = score_file(baseline_path)
-            metrics["num_trainable_parameters_M"] = 0.0
-            results["majority_yes"] = metrics
-        if ao_path.exists():
-            metrics = score_file(ao_path)
-            metrics["num_trainable_parameters_M"] = 69.730304
-            results["activation_oracle_qwen3_1_7b_lora"] = metrics
+    methods = discover_methods(Path(args.outputs_dir))
+    add_explicit_prediction_paths(
+        methods,
+        method="majority_yes",
+        in_domain=args.baseline_in_domain,
+        ood=args.baseline_ood,
+        num_trainable_parameters_m=0.0,
+    )
+    add_explicit_prediction_paths(
+        methods,
+        method="activation_oracle_qwen3_1_7b_lora",
+        in_domain=args.ao_in_domain,
+        ood=args.ao_ood,
+        num_trainable_parameters_m=DEFAULT_PARAMETER_COUNTS_M["activation_oracle_qwen3_1_7b_lora"],
+    )
+
+    experiments: dict[str, dict[str, Any]] = {}
+    for experiment, file_name in EXPERIMENTS.items():
+        results: dict[str, dict[str, float]] = {}
+        for name, method in methods.items():
+            prediction_path = method["prediction_paths"].get(experiment, method["output_dir"] / file_name)
+            if not prediction_path.exists():
+                continue
+            metrics = score_file(prediction_path)
+            metrics["num_trainable_parameters_M"] = method["num_trainable_parameters_M"]
+            results[name] = metrics
         if results:
             experiments[experiment] = {"results": results}
 

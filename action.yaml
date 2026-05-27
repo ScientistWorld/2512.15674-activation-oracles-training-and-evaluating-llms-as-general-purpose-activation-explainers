@@ -1,6 +1,4 @@
-# CPU validation for refreshed scoring contract.
-action: submit
-gpus: 0
-test: true
+# Final verification complete.
+action: done
 milestone: core_claim_plus
-notes: "Run evaluate.sh, train/test split evaluators, and validate.py --compare after adding full artifact-derived scoring metrics."
+notes: "Verified core_claim_plus gym; fixed evaluator generality and method-agnostic documentation."
