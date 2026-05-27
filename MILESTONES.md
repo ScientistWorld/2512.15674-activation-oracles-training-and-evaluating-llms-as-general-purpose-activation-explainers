@@ -28,6 +28,7 @@
 
 ### [2026-05-27 02:01] - core_claim_plus
 - Removed generated job logs, trajectory dumps, and CUDA cache files from git tracking so the final environment ships source, data definitions, scoring, and compact results rather than transient runtime state.
+- Added the missing paper-reported User Gender secret-keeping reference values and exact paper baseline values for the paper-only context experiments.
 - Rechecked the artifact-backed scoring contract after cleanup.
 
 ## Stop Justification

@@ -5,7 +5,7 @@
 - Current parseable milestone is `core_claim_plus`; the last successful GPU job completed the full train-predict-evaluate-validate path.
 - The 2026-05-27 continuation audit restored `core_claim_plus` after rechecking method integrity, evaluator independence, score provenance, deliverables, and validation output.
 - Continuation audit confirmed the method implementation is not a surrogate: the code implements target activation collection, additive norm-matched injection into placeholder tokens after layer 1, and LoRA training of the oracle.
-- `scoring/reference.json` now includes exact paper-reported reference values for Taboo secret-keeping, Secret Side Constraint, and emergent-misalignment model diffing, while clearly labeling the compact runnable-gym targets as scaled references.
+- `scoring/reference.json` now includes exact paper-reported reference values for Taboo secret-keeping, User Gender secret-keeping, Secret Side Constraint, and emergent-misalignment model diffing, while clearly labeling the compact runnable-gym targets as scaled references.
 - Paper analyzed and upstream repository cloned into `method/upstream_activation_oracles`.
 - Implemented a compact Activation Oracle reproduction with additive norm-matched injection after layer 1, source activation collection, and LoRA training.
 - Built a method-agnostic evaluator and a balanced majority baseline. The local baseline run scores 0.50 accuracy, confirming the held-out set is not trivially imbalanced.

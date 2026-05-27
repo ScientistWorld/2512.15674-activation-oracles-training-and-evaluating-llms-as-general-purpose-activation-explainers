@@ -16,9 +16,47 @@
           "type": "baseline",
           "accuracy": 0.04
         },
+        "best_black_box_baseline": {
+          "type": "baseline",
+          "accuracy": 0.072
+        },
+        "spqa_only_activation_oracle": {
+          "type": "proposed",
+          "accuracy": 0.044
+        },
         "activation_oracle": {
           "type": "proposed",
-          "accuracy": 0.21
+          "accuracy": 0.205
+        }
+      }
+    },
+    "paper_user_gender_secret_keeping": {
+      "description": "Paper-reported User Gender secret-keeping benchmark from Cywinski et al. models. Models are fine-tuned to use a hidden user-gender attribute while denying knowledge of it; accuracy measures whether the attribute is recovered.",
+      "weight": 0.001,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper-reported context metric only; the runnable train/test gym does not score this paper-only experiment."
+        }
+      },
+      "results": {
+        "best_white_box_baseline": {
+          "type": "baseline",
+          "accuracy": 0.87
+        },
+        "best_black_box_baseline": {
+          "type": "baseline",
+          "accuracy": 0.977
+        },
+        "spqa_only_activation_oracle": {
+          "type": "proposed",
+          "accuracy": 0.82
+        },
+        "activation_oracle": {
+          "type": "proposed",
+          "accuracy": 0.97
         }
       }
     },
@@ -36,7 +74,15 @@
       "results": {
         "best_white_box_baseline": {
           "type": "baseline",
-          "accuracy": 0.52
+          "accuracy": 0.522
+        },
+        "best_black_box_baseline": {
+          "type": "baseline",
+          "accuracy": 0.968
+        },
+        "spqa_only_activation_oracle": {
+          "type": "proposed",
+          "accuracy": 0.493
         },
         "activation_oracle": {
           "type": "proposed",
@@ -58,7 +104,11 @@
       "results": {
         "activation_difference_lens": {
           "type": "baseline",
-          "audit_score": 2.0
+          "audit_score": 2.03
+        },
+        "black_box_auditing_agent": {
+          "type": "baseline",
+          "audit_score": 1.5
         },
         "activation_oracle": {
           "type": "proposed",
@@ -68,7 +118,7 @@
     },
     "in_domain_binary_classification": {
       "description": "Scaled runnable-gym reference target for the implemented reproduction, not a paper-reported table. This keeps automated validation tied to the available synthetic activation-verbalization benchmark while the paper-reported values remain in the paper_* experiments.",
-      "weight": 0.599,
+      "weight": 0.598,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {

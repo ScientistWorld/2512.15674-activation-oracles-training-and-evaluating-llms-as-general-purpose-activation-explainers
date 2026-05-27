@@ -1,6 +1,6 @@
 # Targets
 
-`scoring/reference.json` records paper-reported numbers for the main secret-keeping and model-diffing claims where exact values are stated in the paper text. The current runnable gym scores a scaled binary-classification reproduction in `scoring/scores.json`; these experiments are not claimed to be paper-reported tables.
+`scoring/reference.json` records paper-reported numbers for the main secret-keeping and model-diffing claims where exact values are stated in the paper text, including Taboo, User Gender, Secret Side Constraint, and emergent-misalignment model diffing. The current runnable gym scores a scaled binary-classification reproduction in `scoring/scores.json`; these experiments are not claimed to be paper-reported tables.
 
 ## in_domain_binary_classification
 
