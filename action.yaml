@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Packaged Activation Oracle reproduction reached core_claim_plus: 0.833 in-domain and 0.594 OOD accuracy versus 0.500 majority baseline, with trainable-parameter constraint tracked."
