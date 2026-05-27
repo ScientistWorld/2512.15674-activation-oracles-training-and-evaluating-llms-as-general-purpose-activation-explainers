@@ -18,4 +18,4 @@
 - Added a harder out-of-domain split: Activation Oracle accuracy 0.594 versus 0.500 majority baseline, while reporting the trainable-parameter constraint.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require substantially larger public datasets, larger target/oracle models, or downstream secret-keeping/PersonaQA fine-tuning runs beyond this packaged scaled reproduction.
+- Completed at milestone `core_claim_plus`.
