@@ -35,4 +35,5 @@
 
 ## Milestones
 - [x] `method_runs`
-- [ ] `core_claim`
+- [x] `core_claim`
+- [x] `core_claim_plus`

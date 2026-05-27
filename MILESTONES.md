@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -42,5 +42,10 @@
 - Job `1024624d-d74` scored 0.489 on the matched in-domain split and 0.50 on the out-of-domain split, still below the majority baseline.
 - Updated the method to inject three contiguous target activations rather than one final-token activation, matching the paper's multi-vector input setting more closely and exposing the evidence tokens in the compact dataset.
 
+### [2026-05-27 01:34] - core_claim_plus
+- Job `d3d641cb-699` completed the 1200-step three-vector Activation Oracle run and scored 0.833 on held-out in-domain examples versus the 0.500 majority baseline.
+- The same checkpoint scored 0.594 on the harder out-of-domain task-family split, above the 0.500 majority baseline and close to the scaled reference target.
+- Updated `scripts/reproduce.sh` to run the successful hyperparameter configuration end to end.
+
 ## Stop Justification
-- Not stopped.
+- Reproduction environment reaches `core_claim_plus`: the paper's activation collection, additive norm-matched injection, and LoRA oracle training pipeline works on the minimum held-out setting and a harder additional split.

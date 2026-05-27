@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Run 1200-step Activation Oracle training with three contiguous activation vectors per example and matched prediction configuration."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the core Activation Oracle claim on the scaled in-domain split and a harder OOD split; environment is packaged with reusable scripts and scores."

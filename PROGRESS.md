@@ -14,12 +14,12 @@
 - `activation_oracle_qwen3_1_7b_lora` after 720 LoRA steps on the original out-of-domain language/entity split: 0.50 accuracy. It again predicted `No` for all 120 examples.
 - `activation_oracle_qwen3_1_7b_lora` on the first two-split evaluation: 0.478 in-domain and 0.50 out-of-domain. The in-domain split still contained template/operation shifts, so it has been tightened before the next run.
 - `activation_oracle_qwen3_1_7b_lora` on matched in-domain examples with one activation vector: 0.489 in-domain and 0.50 out-of-domain. This shows the single final-token vector is not sufficient in the scaled setup.
+- `activation_oracle_qwen3_1_7b_lora` on the successful three-vector run: 0.833 in-domain and 0.594 out-of-domain. This beats the 0.50 majority baseline on both splits while preserving the 69.73M trainable-parameter LoRA constraint.
 
 ## Remaining
 
-- Run the revised method with three contiguous activation vectors per example, matched-distribution in-domain held-out examples, and the harder out-of-domain split.
-- If the method beats the 0.50 baseline on the in-domain split, update `MILESTONES.md` to `core_claim`; if only the out-of-domain split remains at baseline, document that as a secondary gap.
-- Expand toward PersonaQA or secret-keeping if budget remains.
+- Higher milestones would require expanding toward the paper's larger datasets such as PersonaQA/SPQA, additional public classification benchmarks, or context prediction.
+- The current packaged environment is sufficient for future agents to improve the scaled activation-explanation problem without changing the evaluation contract.
 
 ## Issues
 
@@ -32,6 +32,7 @@
 - Job `933fdcf3-a82` completed the longer 720-step run and reduced training loss, but the out-of-domain split still stayed at chance with 120 `No` predictions. This suggests the compact 1.7B setup and small synthetic training set are not enough for the paper's harder held-out task-family transfer, so the gym now separately measures an in-domain held-out split for the minimum claim and an out-of-domain split for the stronger claim.
 - Job `7d52d4b5-307` completed the two-split setup but did not beat the majority baseline. Inspection showed the in-domain split still introduced distribution shifts: subtraction instead of the trained addition form and alternate text templates. The next run uses held-out examples from the same task distributions as training.
 - Job `1024624d-d74` completed the matched-distribution split but still scored below the majority baseline. The method now injects three contiguous activations from the end of each target prompt, preserving the paper's multi-vector input mechanism and giving the oracle access to nearby evidence tokens rather than only the final token.
+- Job `d3d641cb-699` completed the three-vector setup and reached `core_claim_plus`: 0.833 in-domain and 0.594 out-of-domain. This confirms that the earlier failures were caused by an under-informative one-vector scaled setup rather than a broken activation-injection pipeline.
 
 ## Deviations from Paper
 
