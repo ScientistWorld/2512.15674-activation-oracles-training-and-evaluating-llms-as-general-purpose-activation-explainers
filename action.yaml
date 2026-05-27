@@ -2,4 +2,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Task+answer stratified with a harder held-out in-domain axis; 20 train metric values, 20 test metric values. Activation Oracle accuracy train/test: in-domain 0.875/0.750, OOD 0.588/0.600; majority baseline 0.500 throughout. validate.py --compare passes; coverage is diagnostic-only because it saturates."
