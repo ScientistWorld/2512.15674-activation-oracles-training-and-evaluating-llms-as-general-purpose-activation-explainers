@@ -21,12 +21,13 @@
 - `activation_oracle_qwen3_1_7b_lora` on the successful three-vector run: 0.833 in-domain and 0.594 out-of-domain. This beats the 0.50 majority baseline on both splits while preserving the 69.73M trainable-parameter LoRA constraint.
 - Final validation with `python3 validate.py --compare` passed all scoring and structure checks.
 - 2026-05-27 packaging pass expanded `scoring/scores.json` to include every runnable-gym metric named in `reference.json`: accuracy, macro task accuracy, balanced accuracy, prediction coverage, and trainable-parameter count.
+- 2026-05-27 final packaging pass removed generated job logs, trajectory dumps, and CUDA cache files from git tracking; they remain ignored runtime artifacts and are not part of the reusable gym.
 
 ## Remaining
 
 - Higher milestones would require expanding toward the paper's larger datasets such as PersonaQA/SPQA, additional public classification benchmarks, or context prediction.
 - The current packaged environment is sufficient for future agents to improve the scaled activation-explanation problem without changing the evaluation contract.
-- A CPU validation job is being submitted to verify the refreshed scoring contract inside the compute container.
+- The refreshed scoring contract has been validated locally and in a CPU compute-container job.
 
 ## Issues
 

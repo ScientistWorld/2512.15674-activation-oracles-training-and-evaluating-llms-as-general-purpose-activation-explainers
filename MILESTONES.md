@@ -26,5 +26,9 @@
 - Expanded the artifact evaluator to report all runnable-gym metrics listed in the scoring contract, including macro task accuracy, balanced accuracy, and prediction coverage.
 - Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all pass locally.
 
+### [2026-05-27 02:01] - core_claim_plus
+- Removed generated job logs, trajectory dumps, and CUDA cache files from git tracking so the final environment ships source, data definitions, scoring, and compact results rather than transient runtime state.
+- Rechecked the artifact-backed scoring contract after cleanup.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

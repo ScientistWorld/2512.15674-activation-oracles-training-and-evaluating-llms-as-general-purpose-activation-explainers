@@ -71,6 +71,7 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+.nv/
 .venv/
 venv/
 env/
