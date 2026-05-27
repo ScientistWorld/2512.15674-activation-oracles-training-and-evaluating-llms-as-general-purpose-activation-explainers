@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run a longer 720-step Activation Oracle training pass after the successful smoke run stayed at chance accuracy."
+notes: "Run 720-step Activation Oracle training on revised scoring with in-domain and out-of-domain held-out splits."

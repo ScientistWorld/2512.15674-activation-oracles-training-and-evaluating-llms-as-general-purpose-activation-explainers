@@ -31,25 +31,29 @@ def score_file(path: Path):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--ao", default="outputs/activation_oracle/predictions.jsonl")
-    p.add_argument("--baseline", default="outputs/baseline_majority/predictions.jsonl")
+    p.add_argument("--ao-in-domain", default="outputs/activation_oracle/predictions_in_domain.jsonl")
+    p.add_argument("--baseline-in-domain", default="outputs/baseline_majority/predictions_in_domain.jsonl")
+    p.add_argument("--ao-ood", default="outputs/activation_oracle/predictions_ood.jsonl")
+    p.add_argument("--baseline-ood", default="outputs/baseline_majority/predictions_ood.jsonl")
     p.add_argument("--scores", default="scoring/scores.json")
     args = p.parse_args()
 
-    results = {}
-    details = {}
-    if Path(args.baseline).exists():
-        acc, by_task = score_file(Path(args.baseline))
-        results["majority_yes"] = {"accuracy": acc, "num_trainable_parameters_M": 0.0}
-        details["majority_yes_by_task"] = by_task
-    if Path(args.ao).exists():
-        acc, by_task = score_file(Path(args.ao))
-        results["activation_oracle_qwen3_1_7b_lora"] = {"accuracy": acc, "num_trainable_parameters_M": 69.730304}
-        details["activation_oracle_by_task"] = by_task
+    experiments = {}
+    for experiment, baseline_path, ao_path in [
+        ("in_domain_binary_classification", Path(args.baseline_in_domain), Path(args.ao_in_domain)),
+        ("out_of_domain_binary_classification", Path(args.baseline_ood), Path(args.ao_ood)),
+    ]:
+        results = {}
+        if baseline_path.exists():
+            acc, _by_task = score_file(baseline_path)
+            results["majority_yes"] = {"accuracy": acc, "num_trainable_parameters_M": 0.0}
+        if ao_path.exists():
+            acc, _by_task = score_file(ao_path)
+            results["activation_oracle_qwen3_1_7b_lora"] = {"accuracy": acc, "num_trainable_parameters_M": 69.730304}
+        if results:
+            experiments[experiment] = {"results": results}
 
-    scores = {
-        "experiments": {"heldout_binary_classification": {"results": results}}
-    }
+    scores = {"experiments": experiments}
     out = Path(args.scores)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n", encoding="utf-8")

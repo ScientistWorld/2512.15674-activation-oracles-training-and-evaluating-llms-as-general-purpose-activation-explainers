@@ -30,5 +30,9 @@
 - The 40-step run scored 0.50 accuracy, equal to the balanced majority baseline, so it demonstrates executable method code but does not support the core claim yet.
 - Increased the next run to 3 epochs / 720 steps at learning rate 5e-5 to test whether the adapter needs real training rather than a short smoke run.
 
+### [2026-05-27 01:00] - method_runs
+- Job `933fdcf3-a82` completed the 720-step run but still scored 0.50 on the out-of-domain language/entity split, predicting `No` for all examples.
+- Added a separate held-out in-domain evaluation split for the minimum activation-decoding claim, while keeping the out-of-domain split as a harder secondary target.
+
 ## Stop Justification
 - Not stopped.

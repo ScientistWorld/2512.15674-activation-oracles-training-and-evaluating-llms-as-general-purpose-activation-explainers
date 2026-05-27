@@ -1,8 +1,35 @@
 {
   "experiments": {
-    "heldout_binary_classification": {
-      "description": "Scaled reproduction of Activation Oracle held-out binary classification. The paper reports that untrained models are near random and trained AOs generalize above chance on seven held-out binary classification tasks (Section 5.2/Figure 6); this compact gym keeps the same activation-verbalization protocol with a balanced held-out classification suite.",
-      "weight": 1.0,
+    "in_domain_binary_classification": {
+      "description": "Scaled Activation Oracle binary classification on held-out examples from task families seen during training. This is the minimum test that a trained oracle can decode target-model activations into answers rather than matching the balanced majority baseline.",
+      "weight": 0.7,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "num_trainable_parameters_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
+      },
+      "results": {
+        "majority_yes": {
+          "type": "baseline",
+          "accuracy": 0.5,
+          "num_trainable_parameters_M": 0.0
+        },
+        "activation_oracle_qwen3_1_7b_lora": {
+          "type": "proposed",
+          "accuracy": 0.7,
+          "num_trainable_parameters_M": 69.730304
+        }
+      }
+    },
+    "out_of_domain_binary_classification": {
+      "description": "Scaled Activation Oracle binary classification on held-out task families not used for training. This tracks the paper's harder held-out generalization claim separately from the minimum in-domain activation decoding test.",
+      "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {

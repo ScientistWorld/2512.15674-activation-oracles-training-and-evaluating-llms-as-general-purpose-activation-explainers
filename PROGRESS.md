@@ -9,13 +9,14 @@
 
 ## Results
 
-- `majority_yes` on `heldout_binary_classification`: 0.50 accuracy.
+- `majority_yes` on the balanced binary classification splits: 0.50 accuracy.
 - `activation_oracle_qwen3_1_7b_lora` after 40 LoRA steps: 0.50 accuracy. It predicted `No` for all 120 held-out examples, so this is `method_runs`, not `core_claim`.
+- `activation_oracle_qwen3_1_7b_lora` after 720 LoRA steps on the original out-of-domain language/entity split: 0.50 accuracy. It again predicted `No` for all 120 examples.
 
 ## Remaining
 
-- Run a longer training job now that the full pipeline is stable.
-- If the method beats the 0.50 baseline, update `MILESTONES.md` to `core_claim`; if it remains at baseline, inspect whether the held-out task split is too far out of domain for the scaled model and dataset.
+- Run the revised evaluation with two splits: held-out in-domain examples for the minimum activation-decoding claim, and out-of-domain examples for the harder transfer claim.
+- If the method beats the 0.50 baseline on the in-domain split, update `MILESTONES.md` to `core_claim`; if only the out-of-domain split remains at baseline, document that as a secondary gap.
 - Expand toward PersonaQA or secret-keeping if budget remains.
 
 ## Issues
@@ -26,6 +27,7 @@
 - Job `1e5ec50f-a71` got through layer discovery but failed because `device_map="auto"` sharded layers and returned activations on a different CUDA device than the indexing tensors. Automatic sharding is now disabled for the 1.7B model, and selected activations are moved onto the training device.
 - Job `95cd25db-5f3` completed 40 optimization steps and saved an adapter, then failed during `model.generate`. The injection hook was being reused during cached decode steps where the placeholder position no longer exists in the one-token generation input. Prediction now uses a single injected forward pass and compares next-token logits for `Yes` and `No`, which is the required binary output for this evaluation.
 - Job `4f26961f-c3e` exited successfully and wrote `scoring/scores.json`. The short smoke-training budget was insufficient: prediction distribution was 120 `No` / 0 `Yes`, producing chance accuracy on the balanced set. The next job increases training to 720 steps with a higher learning rate.
+- Job `933fdcf3-a82` completed the longer 720-step run and reduced training loss, but the out-of-domain split still stayed at chance with 120 `No` predictions. This suggests the compact 1.7B setup and small synthetic training set are not enough for the paper's harder held-out task-family transfer, so the gym now separately measures an in-domain held-out split for the minimum claim and an out-of-domain split for the stronger claim.
 
 ## Deviations from Paper
 

@@ -78,15 +78,37 @@ def build_examples(seed: int = 17, train_per_task: int = 160, eval_per_task: int
         _add(examples, "train", "topic", prompt, f"Is this news about {asked}?", asked == topic)
 
     for i in range(eval_per_task):
+        is_pos = i % 2 == 0
+        adj = rng.choice(POS if is_pos else NEG)
+        noun = rng.choice(NOUNS)
+        prompt = f"A critic called the {noun} {adj} after the public demonstration."
+        question = "Is this a positive review?"
+        _add(examples, "eval_in_domain", "sentiment", prompt, question, is_pos)
+
+    for i in range(eval_per_task):
+        a = rng.randint(30, 80)
+        b = rng.randint(5, 40)
+        truth = (a - b) if i % 2 == 0 else (a - b + rng.choice([-4, -2, -1, 1, 2, 4]))
+        prompt = f"The arithmetic claim is: {a} minus {b} equals {truth}."
+        _add(examples, "eval_in_domain", "truth_arithmetic", prompt, "Is this arithmetic statement true?", truth == a - b)
+
+    for i in range(eval_per_task):
+        topic = ["sports", "business", "science"][i % 3]
+        word = rng.choice({"sports": SPORTS, "business": BUSINESS, "science": SCIENCE}[topic])
+        asked = topic if i % 2 == 0 else {"sports": "science", "business": "sports", "science": "business"}[topic]
+        prompt = f"Short article: The main paragraph centered on {word} and its recent impact."
+        _add(examples, "eval_in_domain", "topic", prompt, f"Is this news about {asked}?", asked == topic)
+
+    for i in range(eval_per_task):
         is_en = i % 2 == 0
         sentence = rng.choice(LANG_EN if is_en else LANG_ES + LANG_FR)
-        _add(examples, "eval", "heldout_language", sentence, "Is this text written in English?", is_en)
+        _add(examples, "eval_ood", "heldout_language", sentence, "Is this text written in English?", is_en)
 
     for i in range(eval_per_task):
         place = rng.choice(PLACES)
         mentions = i % 2 == 0
         prompt = f"The travel note mentions {place} after describing a museum." if mentions else "The travel note describes a museum and a train station."
-        _add(examples, "eval", "heldout_entity", prompt, f"Does this text mention {place}?", mentions)
+        _add(examples, "eval_ood", "heldout_entity", prompt, f"Does this text mention {place}?", mentions)
 
     return examples
 

@@ -30,8 +30,8 @@ def main():
     p.add_argument("--model-path", default="data/downloads/Qwen3-1.7B")
     p.add_argument("--adapter", default="checkpoints/activation_oracle")
     p.add_argument("--data", default="data/latentqa_synthetic.jsonl")
-    p.add_argument("--output", default="outputs/activation_oracle/predictions.jsonl")
-    p.add_argument("--split", default="eval")
+    p.add_argument("--output", default="outputs/activation_oracle/predictions_in_domain.jsonl")
+    p.add_argument("--split", default="eval_in_domain")
     p.add_argument("--max-new-tokens", type=int, default=4, help="Kept for CLI compatibility; binary decoding uses one forward pass.")
     args = p.parse_args()
 

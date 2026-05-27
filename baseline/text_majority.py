@@ -8,8 +8,8 @@ from pathlib import Path
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data/latentqa_synthetic.jsonl")
-    p.add_argument("--output", default="outputs/baseline_majority/predictions.jsonl")
-    p.add_argument("--split", default="eval")
+    p.add_argument("--output", default="outputs/baseline_majority/predictions_in_domain.jsonl")
+    p.add_argument("--split", default="eval_in_domain")
     args = p.parse_args()
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
