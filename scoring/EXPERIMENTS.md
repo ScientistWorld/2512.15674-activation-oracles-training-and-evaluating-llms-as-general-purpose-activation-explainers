@@ -1,5 +1,7 @@
 # Experiments
 
+The paper's exact reported reference values are kept in `scoring/reference.json`. The experiments below are the reproducible scaled gym currently implemented in this workspace: they test the same activation-verbalization mechanism on a compact tracked dataset so future agents can iterate without needing the paper's full model and dataset budget.
+
 ## in_domain_binary_classification
 
 This experiment tests whether a method can use target-model activations to answer yes/no questions on held-out examples from task families that were represented during training. The dataset is balanced, so always answering one label scores chance accuracy. A successful method should exceed chance while keeping the reported trainable-parameter budget fixed.

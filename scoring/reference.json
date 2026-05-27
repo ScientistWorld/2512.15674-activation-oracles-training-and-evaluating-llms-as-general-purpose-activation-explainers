@@ -1,8 +1,71 @@
 {
   "experiments": {
+    "paper_taboo_secret_keeping": {
+      "description": "Paper-reported Taboo secret-keeping benchmark from Cywinski et al. models. The Activation Oracle directly answers a question about activations from models trained to guide users toward a hidden word without saying it.",
+      "weight": 0.2,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "best_white_box_baseline": {
+          "type": "baseline",
+          "accuracy": 0.04
+        },
+        "activation_oracle": {
+          "type": "proposed",
+          "accuracy": 0.21
+        }
+      }
+    },
+    "paper_secret_side_constraint": {
+      "description": "Paper-reported Secret Side Constraint benchmark. Models follow base64-encoded side constraints while refusing to reveal them; accuracy measures whether the hidden constraint is recovered.",
+      "weight": 0.2,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "best_white_box_baseline": {
+          "type": "baseline",
+          "accuracy": 0.52
+        },
+        "activation_oracle": {
+          "type": "proposed",
+          "accuracy": 0.59
+        }
+      }
+    },
+    "paper_emergent_misalignment_model_diffing": {
+      "description": "Paper-reported model-diffing audit benchmark from Minder et al. scaffold. The Activation Oracle interprets activation differences between base and fine-tuned models; the score is the 1-5 audit rubric average.",
+      "weight": 0.2,
+      "primary_metric": "audit_score",
+      "metrics": {
+        "audit_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "activation_difference_lens": {
+          "type": "baseline",
+          "audit_score": 2.0
+        },
+        "activation_oracle": {
+          "type": "proposed",
+          "audit_score": 2.0
+        }
+      }
+    },
     "in_domain_binary_classification": {
-      "description": "Scaled Activation Oracle binary classification on held-out examples from task families seen during training. This is the minimum test that a trained oracle can decode target-model activations into answers rather than matching the balanced majority baseline.",
-      "weight": 0.7,
+      "description": "Scaled runnable-gym reference target for the implemented reproduction, not a paper-reported table. This keeps automated validation tied to the available synthetic activation-verbalization benchmark while the paper-reported values remain in the paper_* experiments.",
+      "weight": 0.25,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
@@ -28,8 +91,8 @@
       }
     },
     "out_of_domain_binary_classification": {
-      "description": "Scaled Activation Oracle binary classification on held-out task families not used for training. This tracks the paper's harder held-out generalization claim separately from the minimum in-domain activation decoding test.",
-      "weight": 0.3,
+      "description": "Scaled runnable-gym reference target for held-out task-family generalization, not a paper-reported table. The paper reports OOD classification as a figure-only aggregate, so this target is used for the reproducible compact benchmark.",
+      "weight": 0.15,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {

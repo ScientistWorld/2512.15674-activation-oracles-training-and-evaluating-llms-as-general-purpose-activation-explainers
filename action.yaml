@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Packaged Activation Oracle reproduction reached core_claim_plus: 0.833 in-domain and 0.594 OOD accuracy versus 0.500 majority baseline, with trainable-parameter constraint tracked."
+notes: "Continuation audit restored core_claim_plus. Method is a real Activation Oracle implementation, eval separation passes, reference.json now separates paper-reported references from scaled runnable-gym targets, and validate.py --compare passes."

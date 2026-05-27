@@ -1,5 +1,7 @@
 # Targets
 
+`scoring/reference.json` records paper-reported numbers for the main secret-keeping and model-diffing claims where exact values are stated in the paper text. The current runnable gym scores a scaled binary-classification reproduction in `scoring/scores.json`; these experiments are not claimed to be paper-reported tables.
+
 ## in_domain_binary_classification
 
 Primary target: maximize `accuracy` on held-out in-domain binary classification tasks from activation-conditioned answers.
