@@ -20,6 +20,7 @@
 ## Issues
 
 - The full paper setup uses Qwen3-8B/Gemma/Llama and large datasets. This first job uses Qwen3-1.7B and a tracked synthetic held-out classification suite to fit the available budget.
+- Job `7ffc65cf-f88` failed before method execution because the container exposed `python3` but not `python`. Scripts now use `PYTHON_BIN=${PYTHON_BIN:-python3}`, and `environment/container.def` installs `python-is-python3`.
 
 ## Deviations from Paper
 

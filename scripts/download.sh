@@ -8,9 +8,10 @@ WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$WORKDIR"
 
 mkdir -p data/downloads
+PYTHON_BIN="${PYTHON_BIN:-python3}"
 
 if [ ! -e data/downloads/Qwen3-1.7B ]; then
   huggingface-cli download Qwen/Qwen3-1.7B --local-dir data/downloads/Qwen3-1.7B
 fi
 
-python data/synthetic_latentqa.py --output data/latentqa_synthetic.jsonl
+"$PYTHON_BIN" data/synthetic_latentqa.py --output data/latentqa_synthetic.jsonl

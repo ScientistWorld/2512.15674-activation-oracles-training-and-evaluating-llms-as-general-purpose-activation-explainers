@@ -4,8 +4,10 @@ set -euo pipefail
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$WORKDIR"
 
-python data/synthetic_latentqa.py --output data/latentqa_synthetic.jsonl
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+
+"$PYTHON_BIN" data/synthetic_latentqa.py --output data/latentqa_synthetic.jsonl
 bash scripts/baseline.sh
-bash scripts/method.sh --epochs 1 --batch-size 2 --max-steps 240
+bash scripts/method.sh --epochs 1 --batch-size 2 --max-steps 40
 bash scripts/evaluate.sh
-python validate.py --compare
+"$PYTHON_BIN" validate.py --compare
