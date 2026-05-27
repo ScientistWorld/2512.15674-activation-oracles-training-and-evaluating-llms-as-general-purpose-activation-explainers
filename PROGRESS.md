@@ -5,6 +5,7 @@
 - Paper analyzed and upstream repository cloned into `method/upstream_activation_oracles`.
 - Implemented a compact Activation Oracle reproduction with additive norm-matched injection after layer 1, source activation collection, and LoRA training.
 - Built a method-agnostic evaluator and a balanced majority baseline. The local baseline run scores 0.50 accuracy, confirming the held-out set is not trivially imbalanced.
+- The GPU smoke job completed the paper-method training path for 40 LoRA steps before failing in the prediction phase; this is progress toward `method_runs` but not a completed milestone yet.
 
 ## Results
 
@@ -23,6 +24,7 @@
 - Job `7ffc65cf-f88` failed before method execution because the container exposed `python3` but not `python`. Scripts now use `PYTHON_BIN=${PYTHON_BIN:-python3}`, and `environment/container.def` installs `python-is-python3`.
 - Job `182ec820-814` loaded Qwen3-1.7B and initialized the LoRA adapter, then failed before the first optimization step because the hook helper did not find Qwen's nested `.model.layers`. `method/activation_oracle/ao_model.py` now searches PEFT and HF wrapper layouts.
 - Job `1e5ec50f-a71` got through layer discovery but failed because `device_map="auto"` sharded layers and returned activations on a different CUDA device than the indexing tensors. Automatic sharding is now disabled for the 1.7B model, and selected activations are moved onto the training device.
+- Job `95cd25db-5f3` completed 40 optimization steps and saved an adapter, then failed during `model.generate`. The injection hook was being reused during cached decode steps where the placeholder position no longer exists in the one-token generation input. Prediction now uses a single injected forward pass and compares next-token logits for `Yes` and `No`, which is the required binary output for this evaluation.
 
 ## Deviations from Paper
 

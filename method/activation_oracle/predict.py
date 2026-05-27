@@ -32,7 +32,7 @@ def main():
     p.add_argument("--data", default="data/latentqa_synthetic.jsonl")
     p.add_argument("--output", default="outputs/activation_oracle/predictions.jsonl")
     p.add_argument("--split", default="eval")
-    p.add_argument("--max-new-tokens", type=int, default=4)
+    p.add_argument("--max-new-tokens", type=int, default=4, help="Kept for CLI compatibility; binary decoding uses one forward pass.")
     args = p.parse_args()
 
     out = Path(args.output)
@@ -52,6 +52,8 @@ def main():
 
     rows = [x for x in load_jsonl(Path(args.data)) if x["split"] == args.split]
     placeholder_token_id = tokenizer(PLACEHOLDER, add_special_tokens=False).input_ids[-1]
+    yes_token_id = tokenizer(" Yes", add_special_tokens=False).input_ids[-1]
+    no_token_id = tokenizer(" No", add_special_tokens=False).input_ids[-1]
     with out.open("w", encoding="utf-8") as f:
         for ex in tqdm(rows):
             target = tokenizer(ex["target_prompt"], return_tensors="pt", truncation=True, max_length=96).to(device)
@@ -62,17 +64,23 @@ def main():
             prompt = f"Layer 50: {PLACEHOLDER} {ex['oracle_question']} Answer:"
             oracle = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(device)
             positions = [i for i, tok in enumerate(oracle.input_ids[0].tolist()) if tok == placeholder_token_id]
+            if not positions:
+                raise ValueError(f"Oracle prompt does not contain placeholder token {placeholder_token_id}: {prompt!r}")
             spec = InjectionSpec(vectors=vector, positions=torch.tensor([positions], device=device))
-            with additive_norm_matched_injection(model, spec, injection_layer=1):
-                gen = model.generate(
-                    **oracle,
-                    max_new_tokens=args.max_new_tokens,
-                    do_sample=False,
-                    pad_token_id=tokenizer.eos_token_id,
-                )
-            answer = tokenizer.decode(gen[0, oracle.input_ids.shape[1] :], skip_special_tokens=True).strip()
+            with torch.no_grad(), additive_norm_matched_injection(model, spec, injection_layer=1):
+                logits = model(**oracle, use_cache=False).logits[0, -1]
+            yes_logit = float(logits[yes_token_id].detach().cpu())
+            no_logit = float(logits[no_token_id].detach().cpu())
+            answer = "Yes" if yes_logit >= no_logit else "No"
             rec = dict(ex)
-            rec.update({"prediction": answer, "source_layer_percent": 50})
+            rec.update(
+                {
+                    "prediction": answer,
+                    "source_layer_percent": 50,
+                    "yes_logit": yes_logit,
+                    "no_logit": no_logit,
+                }
+            )
             f.write(json.dumps(rec, sort_keys=True) + "\n")
 
 

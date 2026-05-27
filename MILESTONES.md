@@ -21,5 +21,9 @@
 - Job `1e5ec50f-a71` progressed to activation collection and failed on cross-device indexing caused by `device_map="auto"`.
 - Patched training and prediction to keep Qwen3-1.7B on one GPU and move selected activations to the injection device.
 
+### [2026-05-27 00:45] - none
+- Job `95cd25db-5f3` completed the 40-step LoRA training loop, with loss falling from about 15.9 to 8.0, then failed during cached autoregressive prediction.
+- Patched prediction to score injected next-token `Yes`/`No` logits in one forward pass, avoiding generation cache re-entry while preserving the Activation Oracle injection computation.
+
 ## Stop Justification
 - Not stopped.
