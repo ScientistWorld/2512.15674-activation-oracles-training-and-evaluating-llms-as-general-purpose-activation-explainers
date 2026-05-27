@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run 720-step Activation Oracle training on revised scoring with in-domain and out-of-domain held-out splits."
+notes: "Run 720-step Activation Oracle training after tightening the in-domain held-out split to match training task distributions."

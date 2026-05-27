@@ -34,5 +34,9 @@
 - Job `933fdcf3-a82` completed the 720-step run but still scored 0.50 on the out-of-domain language/entity split, predicting `No` for all examples.
 - Added a separate held-out in-domain evaluation split for the minimum activation-decoding claim, while keeping the out-of-domain split as a harder secondary target.
 
+### [2026-05-27 01:10] - method_runs
+- Job `7d52d4b5-307` completed the two-split evaluation. It scored 0.478 on the first in-domain split and 0.50 on the out-of-domain split, so `core_claim` is still not reached.
+- Tightened the in-domain split so held-out examples match the training task distributions rather than introducing subtraction and alternate templates.
+
 ## Stop Justification
 - Not stopped.

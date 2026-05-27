@@ -2,10 +2,6 @@
   "experiments": {
     "in_domain_binary_classification": {
       "results": {
-        "activation_oracle_qwen3_1_7b_lora": {
-          "accuracy": 0.4777777777777778,
-          "num_trainable_parameters_M": 69.730304
-        },
         "majority_yes": {
           "accuracy": 0.5,
           "num_trainable_parameters_M": 0.0
@@ -14,10 +10,6 @@
     },
     "out_of_domain_binary_classification": {
       "results": {
-        "activation_oracle_qwen3_1_7b_lora": {
-          "accuracy": 0.5,
-          "num_trainable_parameters_M": 69.730304
-        },
         "majority_yes": {
           "accuracy": 0.5,
           "num_trainable_parameters_M": 0.0
