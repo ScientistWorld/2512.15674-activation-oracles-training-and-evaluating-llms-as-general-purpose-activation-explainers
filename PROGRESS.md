@@ -2,6 +2,7 @@
 
 ## What Works
 
+- Current parseable milestone is `core_claim_plus`; the last successful GPU job completed the full train-predict-evaluate-validate path.
 - Continuation audit confirmed the method implementation is not a surrogate: the code implements target activation collection, additive norm-matched injection into placeholder tokens after layer 1, and LoRA training of the oracle.
 - `scoring/reference.json` now includes exact paper-reported reference values for Taboo secret-keeping, Secret Side Constraint, and emergent-misalignment model diffing, while clearly labeling the compact runnable-gym targets as scaled references.
 - Paper analyzed and upstream repository cloned into `method/upstream_activation_oracles`.
@@ -17,6 +18,7 @@
 - `activation_oracle_qwen3_1_7b_lora` on the first two-split evaluation: 0.478 in-domain and 0.50 out-of-domain. The in-domain split still contained template/operation shifts, so it has been tightened before the next run.
 - `activation_oracle_qwen3_1_7b_lora` on matched in-domain examples with one activation vector: 0.489 in-domain and 0.50 out-of-domain. This shows the single final-token vector is not sufficient in the scaled setup.
 - `activation_oracle_qwen3_1_7b_lora` on the successful three-vector run: 0.833 in-domain and 0.594 out-of-domain. This beats the 0.50 majority baseline on both splits while preserving the 69.73M trainable-parameter LoRA constraint.
+- Final validation with `python3 validate.py --compare` passed all scoring and structure checks.
 
 ## Remaining
 

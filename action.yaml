@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Verified packaged Activation Oracle reproduction: last GPU job reached 0.833 in-domain and 0.594 OOD accuracy versus 0.50 majority baseline, and validate.py --compare passes. Stopping before higher milestones because full paper coverage requires substantially larger datasets/models and external fine-tuned audit suites."

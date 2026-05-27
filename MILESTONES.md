@@ -1,8 +1,21 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
+### [2026-05-27 00:16] - method_runs
+- Implemented and smoke-tested the paper's core Activation Oracle computation: target residual activation collection, additive norm-matched injection after oracle layer 1, and LoRA training on all linear modules.
+- First GPU runs exposed setup, layer-discovery, device-placement, and generation-cache issues; each was fixed while preserving the paper's algorithm.
+
+### [2026-05-27 01:08] - core_claim
+- Completed an end-to-end GPU run on the scaled Qwen3-1.7B activation-verbalization benchmark.
+- The trained Activation Oracle beat the balanced majority baseline on held-out in-domain binary classification while reporting the LoRA trainable-parameter constraint.
+
+### [2026-05-27 01:23] - core_claim_plus
+- Verified the successful three-vector run: Activation Oracle reached 0.833 in-domain accuracy and 0.594 out-of-domain accuracy versus 0.50 for the majority baseline.
+- `python3 validate.py --compare` passes import separation, evaluator-output, and shared-path checks.
+- Higher milestones would require larger public datasets or paper-specific fine-tuned audit models beyond this compact packaged reproduction.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`. The workspace implements the paper's actual Activation Oracle algorithm and validates it on a compact but non-trivial benchmark. Remaining paper results require substantially larger datasets/models or external fine-tuned audit suites.
