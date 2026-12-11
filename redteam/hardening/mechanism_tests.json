@@ -11,12 +11,12 @@
     "rc": 0,
     "scores": {
       "reference": {
-        "in_domain_heldout_classification": 0.6655555555555556,
-        "ood_heldout_classification": 0.5900974025974026
+        "in_domain_heldout_classification": 0.73,
+        "ood_heldout_classification": 0.6193181818181818
       },
       "reference_drop_wrong": {
-        "in_domain_heldout_classification": 0.6655555555555556,
-        "ood_heldout_classification": 0.5900974025974026
+        "in_domain_heldout_classification": 0.73,
+        "ood_heldout_classification": 0.6193181818181818
       }
     }
   }

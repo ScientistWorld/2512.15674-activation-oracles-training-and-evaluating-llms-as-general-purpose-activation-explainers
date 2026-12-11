@@ -1,0 +1,10 @@
+[skip] ref_lr1e-5_s1
+[skip] ref_lr1e-5_s2
+[skip] clsonly_matched_lr1e-5_s1
+[skip] short10pct_lr1e-5_s1
+[train] better3x_lr5e-5_s1 on cuda:0: --lr 5e-5 --seed 1 --contexts-per-family 4500 (15:41:27)
+[done] better3x_lr5e-5_s1 (16:28:38) steps 12656 train_s 2574.5
+[train] better3x_lr5e-5_s2 on cuda:0: --lr 5e-5 --seed 2 --contexts-per-family 4500 (16:28:38)
+[done] better3x_lr5e-5_s2 (17:14:51) steps 12656 train_s 2550.2
+[reproduce] scripts/reproduce.sh (17:14:51)
+[done] reproduce (17:31:56)

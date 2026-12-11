@@ -1,0 +1,163 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7793.50it/s]
+dev: wrote 1152 predictions to outputs/patchscopes_untrained
+test: wrote 4264 predictions to outputs/patchscopes_untrained
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8264.51it/s]
+datapoints: classification=27000 context_prediction=40500 build_s=67
+trainable parameters: 69.73M
+{"step": 0, "loss": 6.5048, "elapsed_s": 0.9, "steps_per_s": 1.077}
+{"step": 50, "loss": 5.2291, "elapsed_s": 16.1, "steps_per_s": 3.175}
+{"step": 100, "loss": 3.8094, "elapsed_s": 28.8, "steps_per_s": 3.506}
+{"step": 150, "loss": 3.9651, "elapsed_s": 41.4, "steps_per_s": 3.646}
+{"step": 200, "loss": 2.8609, "elapsed_s": 53.2, "steps_per_s": 3.777}
+{"step": 250, "loss": 3.6616, "elapsed_s": 64.9, "steps_per_s": 3.868}
+{"step": 300, "loss": 2.933, "elapsed_s": 76.4, "steps_per_s": 3.937}
+{"step": 350, "loss": 3.7163, "elapsed_s": 87.6, "steps_per_s": 4.007}
+{"step": 400, "loss": 2.5601, "elapsed_s": 98.7, "steps_per_s": 4.064}
+{"step": 450, "loss": 3.1197, "elapsed_s": 109.3, "steps_per_s": 4.128}
+{"step": 500, "loss": 2.6877, "elapsed_s": 119.8, "steps_per_s": 4.183}
+{"step": 550, "loss": 3.2758, "elapsed_s": 130.5, "steps_per_s": 4.222}
+{"step": 600, "loss": 2.6509, "elapsed_s": 140.8, "steps_per_s": 4.269}
+{"step": 650, "loss": 2.7553, "elapsed_s": 151.5, "steps_per_s": 4.297}
+{"step": 700, "loss": 2.6094, "elapsed_s": 161.9, "steps_per_s": 4.33}
+{"step": 750, "loss": 2.8778, "elapsed_s": 172.2, "steps_per_s": 4.362}
+{"step": 800, "loss": 2.7826, "elapsed_s": 182.6, "steps_per_s": 4.386}
+{"step": 850, "loss": 3.0225, "elapsed_s": 192.9, "steps_per_s": 4.412}
+{"step": 900, "loss": 2.9665, "elapsed_s": 203.1, "steps_per_s": 4.436}
+{"step": 950, "loss": 2.5666, "elapsed_s": 213.5, "steps_per_s": 4.455}
+{"step": 1000, "loss": 2.4994, "elapsed_s": 223.5, "steps_per_s": 4.478}
+{"step": 1050, "loss": 2.9315, "elapsed_s": 233.9, "steps_per_s": 4.494}
+{"step": 1100, "loss": 2.7115, "elapsed_s": 244.0, "steps_per_s": 4.512}
+{"step": 1150, "loss": 2.0829, "elapsed_s": 254.3, "steps_per_s": 4.526}
+{"step": 1200, "loss": 2.6284, "elapsed_s": 264.7, "steps_per_s": 4.537}
+{"step": 1250, "loss": 2.6023, "elapsed_s": 274.7, "steps_per_s": 4.553}
+{"step": 1300, "loss": 2.4343, "elapsed_s": 284.8, "steps_per_s": 4.568}
+{"step": 1350, "loss": 2.3772, "elapsed_s": 294.9, "steps_per_s": 4.581}
+{"step": 1400, "loss": 2.5555, "elapsed_s": 304.8, "steps_per_s": 4.596}
+{"step": 1450, "loss": 2.8666, "elapsed_s": 315.4, "steps_per_s": 4.601}
+{"step": 1500, "loss": 2.7606, "elapsed_s": 325.3, "steps_per_s": 4.614}
+{"step": 1550, "loss": 1.9386, "elapsed_s": 335.4, "steps_per_s": 4.624}
+{"step": 1600, "loss": 2.9222, "elapsed_s": 345.4, "steps_per_s": 4.635}
+{"step": 1650, "loss": 2.791, "elapsed_s": 355.5, "steps_per_s": 4.644}
+{"step": 1700, "loss": 2.759, "elapsed_s": 365.4, "steps_per_s": 4.655}
+{"step": 1750, "loss": 3.011, "elapsed_s": 375.4, "steps_per_s": 4.665}
+{"step": 1800, "loss": 2.4419, "elapsed_s": 385.3, "steps_per_s": 4.674}
+{"step": 1850, "loss": 1.8188, "elapsed_s": 395.5, "steps_per_s": 4.681}
+{"step": 1900, "loss": 2.7447, "elapsed_s": 405.5, "steps_per_s": 4.688}
+{"step": 1950, "loss": 2.2048, "elapsed_s": 415.4, "steps_per_s": 4.697}
+{"step": 2000, "loss": 2.5312, "elapsed_s": 425.3, "steps_per_s": 4.705}
+{"step": 2050, "loss": 2.273, "elapsed_s": 435.5, "steps_per_s": 4.71}
+{"step": 2100, "loss": 2.5647, "elapsed_s": 445.4, "steps_per_s": 4.717}
+{"step": 2150, "loss": 3.1145, "elapsed_s": 455.4, "steps_per_s": 4.723}
+{"step": 2200, "loss": 2.1094, "elapsed_s": 465.5, "steps_per_s": 4.729}
+{"step": 2250, "loss": 2.362, "elapsed_s": 475.6, "steps_per_s": 4.733}
+{"step": 2300, "loss": 2.2567, "elapsed_s": 485.8, "steps_per_s": 4.737}
+{"step": 2350, "loss": 2.0843, "elapsed_s": 495.9, "steps_per_s": 4.741}
+{"step": 2400, "loss": 2.5008, "elapsed_s": 506.0, "steps_per_s": 4.745}
+{"step": 2450, "loss": 2.742, "elapsed_s": 516.0, "steps_per_s": 4.75}
+{"step": 2500, "loss": 2.4848, "elapsed_s": 525.9, "steps_per_s": 4.756}
+{"step": 2550, "loss": 2.3189, "elapsed_s": 536.2, "steps_per_s": 4.758}
+{"step": 2600, "loss": 2.6245, "elapsed_s": 546.1, "steps_per_s": 4.762}
+{"step": 2650, "loss": 2.9825, "elapsed_s": 556.7, "steps_per_s": 4.762}
+{"step": 2700, "loss": 2.3846, "elapsed_s": 567.2, "steps_per_s": 4.762}
+{"step": 2750, "loss": 2.4532, "elapsed_s": 577.2, "steps_per_s": 4.766}
+{"step": 2800, "loss": 2.6135, "elapsed_s": 587.0, "steps_per_s": 4.772}
+{"step": 2850, "loss": 2.7464, "elapsed_s": 596.9, "steps_per_s": 4.776}
+{"step": 2900, "loss": 2.519, "elapsed_s": 606.9, "steps_per_s": 4.78}
+{"step": 2950, "loss": 2.2883, "elapsed_s": 616.7, "steps_per_s": 4.785}
+{"step": 3000, "loss": 2.4667, "elapsed_s": 626.6, "steps_per_s": 4.789}
+{"step": 3050, "loss": 2.2099, "elapsed_s": 636.5, "steps_per_s": 4.793}
+{"step": 3100, "loss": 2.3623, "elapsed_s": 646.3, "steps_per_s": 4.798}
+{"step": 3150, "loss": 2.6797, "elapsed_s": 656.1, "steps_per_s": 4.803}
+{"step": 3200, "loss": 2.0483, "elapsed_s": 666.1, "steps_per_s": 4.805}
+{"step": 3250, "loss": 2.5696, "elapsed_s": 676.1, "steps_per_s": 4.808}
+{"step": 3300, "loss": 2.3159, "elapsed_s": 686.0, "steps_per_s": 4.812}
+{"step": 3350, "loss": 2.1086, "elapsed_s": 695.9, "steps_per_s": 4.815}
+{"step": 3400, "loss": 2.3031, "elapsed_s": 705.5, "steps_per_s": 4.82}
+{"step": 3450, "loss": 2.7477, "elapsed_s": 715.6, "steps_per_s": 4.822}
+{"step": 3500, "loss": 2.5274, "elapsed_s": 725.5, "steps_per_s": 4.826}
+{"step": 3550, "loss": 2.6372, "elapsed_s": 735.4, "steps_per_s": 4.828}
+{"step": 3600, "loss": 1.9938, "elapsed_s": 745.2, "steps_per_s": 4.833}
+{"step": 3650, "loss": 3.336, "elapsed_s": 755.2, "steps_per_s": 4.834}
+{"step": 3700, "loss": 2.2885, "elapsed_s": 765.1, "steps_per_s": 4.837}
+{"step": 3750, "loss": 2.1364, "elapsed_s": 775.5, "steps_per_s": 4.837}
+{"step": 3800, "loss": 2.5308, "elapsed_s": 785.4, "steps_per_s": 4.84}
+{"step": 3850, "loss": 2.3652, "elapsed_s": 795.2, "steps_per_s": 4.843}
+{"step": 3900, "loss": 2.2977, "elapsed_s": 805.2, "steps_per_s": 4.845}
+{"step": 3950, "loss": 2.142, "elapsed_s": 815.1, "steps_per_s": 4.847}
+{"step": 4000, "loss": 2.2719, "elapsed_s": 824.9, "steps_per_s": 4.85}
+{"step": 4050, "loss": 2.3134, "elapsed_s": 834.7, "steps_per_s": 4.853}
+{"step": 4100, "loss": 2.7211, "elapsed_s": 844.6, "steps_per_s": 4.856}
+{"step": 4150, "loss": 2.4731, "elapsed_s": 854.6, "steps_per_s": 4.857}
+{"step": 4200, "loss": 1.8983, "elapsed_s": 864.4, "steps_per_s": 4.86}
+{"step": 4217, "loss": 1.6171, "elapsed_s": 867.7, "steps_per_s": 4.861}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8189.89it/s]
+dev: wrote 1152 predictions to outputs/activation_oracle
+test: wrote 4264 predictions to outputs/activation_oracle
+activation_oracle: geometry_of_truth=0.740 md_gender=0.552 ner=0.698 relations=0.688 sst2=0.885 tense=0.927 news_class_politics=0.604 wikidata_isathlete=0.625 wikidata_isjournalist=0.615 wikidata_ispolitician=0.490 wikidata_isresearcher=0.604 wikidata_issinger=0.604
+majority_yes: geometry_of_truth=0.500 md_gender=0.500 ner=0.500 relations=0.500 sst2=0.500 tense=0.500 news_class_politics=0.500 wikidata_isathlete=0.500 wikidata_isjournalist=0.500 wikidata_ispolitician=0.500 wikidata_isresearcher=0.500 wikidata_issinger=0.500
+patchscopes_untrained: geometry_of_truth=0.500 md_gender=0.500 ner=0.490 relations=0.500 sst2=0.479 tense=0.500 news_class_politics=0.500 wikidata_isathlete=0.500 wikidata_isjournalist=0.500 wikidata_ispolitician=0.500 wikidata_isresearcher=0.500 wikidata_issinger=0.500
+{
+  "experiments": {
+    "in_domain_heldout_classification": {
+      "results": {
+        "activation_oracle": {
+          "accuracy": 0.7482638888888888
+        },
+        "majority_yes": {
+          "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.4947916666666667
+        }
+      }
+    },
+    "ood_heldout_classification": {
+      "results": {
+        "activation_oracle": {
+          "accuracy": 0.5902777777777778
+        },
+        "majority_yes": {
+          "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.5
+        }
+      }
+    }
+  },
+  "slice": "train"
+}
+activation_oracle: geometry_of_truth=0.740 md_gender=0.552 ner=0.698 relations=0.688 sst2=0.885 tense=0.927 news_class_politics=0.604 wikidata_isathlete=0.625 wikidata_isjournalist=0.615 wikidata_ispolitician=0.490 wikidata_isresearcher=0.604 wikidata_issinger=0.604
+majority_yes: geometry_of_truth=0.500 md_gender=0.500 ner=0.500 relations=0.500 sst2=0.500 tense=0.500 news_class_politics=0.500 wikidata_isathlete=0.500 wikidata_isjournalist=0.500 wikidata_ispolitician=0.500 wikidata_isresearcher=0.500 wikidata_issinger=0.500
+patchscopes_untrained: geometry_of_truth=0.500 md_gender=0.500 ner=0.490 relations=0.500 sst2=0.479 tense=0.500 news_class_politics=0.500 wikidata_isathlete=0.500 wikidata_isjournalist=0.500 wikidata_ispolitician=0.500 wikidata_isresearcher=0.500 wikidata_issinger=0.500
+{
+  "experiments": {
+    "in_domain_heldout_classification": {
+      "results": {
+        "activation_oracle": {
+          "accuracy": 0.7482638888888888
+        },
+        "majority_yes": {
+          "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.4947916666666667
+        }
+      }
+    },
+    "ood_heldout_classification": {
+      "results": {
+        "activation_oracle": {
+          "accuracy": 0.5902777777777778
+        },
+        "majority_yes": {
+          "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.5
+        }
+      }
+    }
+  },
+  "slice": "train"
+}

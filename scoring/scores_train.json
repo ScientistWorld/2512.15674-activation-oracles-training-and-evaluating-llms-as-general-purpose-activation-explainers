@@ -2,26 +2,26 @@
   "experiments": {
     "in_domain_heldout_classification": {
       "results": {
+        "activation_oracle": {
+          "accuracy": 0.7482638888888888
+        },
         "majority_yes": {
           "accuracy": 0.5
         },
         "patchscopes_untrained": {
-          "accuracy": 0.49652777777777773
-        },
-        "smoke_ao": {
-          "accuracy": 0.5
+          "accuracy": 0.4947916666666667
         }
       }
     },
     "ood_heldout_classification": {
       "results": {
+        "activation_oracle": {
+          "accuracy": 0.5902777777777778
+        },
         "majority_yes": {
           "accuracy": 0.5
         },
         "patchscopes_untrained": {
-          "accuracy": 0.5
-        },
-        "smoke_ao": {
           "accuracy": 0.5
         }
       }

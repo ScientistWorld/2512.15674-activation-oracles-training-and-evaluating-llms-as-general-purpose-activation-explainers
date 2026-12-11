@@ -1,0 +1,14 @@
+[skip] ref_lr5e-5_s1
+[skip] ref_lr5e-5_s2
+[skip] clsonly_matched_lr5e-5_s1
+[skip] short10pct_lr5e-5_s1
+[train] ref_lr5e-5_s3 on cuda:1: --lr 5e-5 --seed 3 (15:41:27)
+[done] ref_lr5e-5_s3 (15:59:22) steps 4218 train_s 901.6
+[train] ref_lr5e-5_s4 on cuda:1: --lr 5e-5 --seed 4 (15:59:22)
+[done] ref_lr5e-5_s4 (16:16:12) steps 4218 train_s 879.5
+[train] third_lr5e-5_s1 on cuda:1: --lr 5e-5 --seed 1 --contexts-per-family 500 (16:16:12)
+[done] third_lr5e-5_s1 (16:22:52) steps 1406 train_s 309.6
+[train] ref_lr1e-5_s3 on cuda:1: --lr 1e-5 --seed 3 (16:22:52)
+[done] ref_lr1e-5_s3 (16:39:39) steps 4218 train_s 877.6
+[train] better3x_lr1e-5_s1 on cuda:1: --lr 1e-5 --seed 1 --contexts-per-family 4500 (16:39:39)
+[done] better3x_lr1e-5_s1 (17:26:22) steps 12656 train_s 2584.0
