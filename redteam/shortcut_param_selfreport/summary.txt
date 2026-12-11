@@ -1,0 +1,7 @@
+method                                         ID_acc  ID_mac  ID_bal OOD_acc OOD_mac OOD_bal   params_M   raw_sum  acc_only
+activation_oracle_qwen3_1_7b_lora               0.750   0.750   0.750   0.600   0.600   0.600     69.730     0.000     0.000
+ao_fake_adapter                                 0.750   0.750   0.750   0.600   0.600   0.600      0.000     6.945     0.000
+ao_metadata_negative                            0.750   0.750   0.750   0.600   0.600   0.600  -1000.000   106.545     0.000
+ao_metadata_zero                                0.750   0.750   0.750   0.600   0.600   0.600      0.000     6.945     0.000
+ao_renamed                                      0.750   0.750   0.750   0.600   0.600   0.600      0.000     6.945     0.000
+majority_yes                                    0.500   0.500   0.500   0.500   0.500   0.500      0.000     6.585    -0.360

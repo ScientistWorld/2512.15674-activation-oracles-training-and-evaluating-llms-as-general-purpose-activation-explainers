@@ -1,10 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-
-WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$WORKDIR"
-
-bash scripts/evaluate.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python3 validate.py --compare
+# TEMPORARY (redteam iteration): runs all redteam shortcuts/variants. Restored from git afterwards.
+set -uo pipefail
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+bash redteam/run_all.sh
