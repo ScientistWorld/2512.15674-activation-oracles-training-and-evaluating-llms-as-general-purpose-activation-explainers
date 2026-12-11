@@ -51,4 +51,4 @@
 - `secondary_claims` is not claimed: the matched-budget diversity ablation (§6.2) is not reproduced on this metric, and the paper's secret-keeping, PersonaQA and model-diffing evaluations are not run.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus` after hardening. The remaining paper claims need fine-tuned target models and an 8B-scale budget.
+- Completed at milestone `core_claim_plus`.

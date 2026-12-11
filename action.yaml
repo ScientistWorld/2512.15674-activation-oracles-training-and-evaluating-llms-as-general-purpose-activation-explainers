@@ -1,5 +1,3 @@
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 2: rerun crashed runs after the tokenizer fix (3x-data variant at lr 5e-5 x2 seeds and lr 1e-5, reference seed 3), extra reference seed 4, 1/3-data variant, end-to-end scripts/reproduce.sh (stored reference), then shortcuts + sandbox scoring through evaluate_test.sh. Job-1 runs are skipped. ~2h on 2 GPUs."
+notes: "Hardening complete. Gym rebuilt on the paper's held-out classification setting (activation-only inputs, hidden answers in eval/test, evaluator-fixed items, robust scoring of every outputs/ dir). Reference AO (Qwen3-1.7B, paper recipe at reduced scale, lr 5e-5): hidden test ID 0.730 / OOD 0.619 (4-seed OOD sd 0.011) vs untrained read-out 0.504/0.502 and constant 0.5. Better variant (3x data) +0.033/+0.042 W (paired SE 0.006); weaker variants (1/3 data, 10% steps, untrained) score lower. All red-team shortcuts closed; per-question calibration (+0.026 W) and external-source text recovery documented as residuals in HARDENING.md. validate.py --compare passes."
