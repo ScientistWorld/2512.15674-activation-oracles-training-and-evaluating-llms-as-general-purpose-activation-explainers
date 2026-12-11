@@ -239,3 +239,7 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Gym activation inputs are agent-generated, small (~22 MB) and tracked.
+!data/eval_inputs/
+!data/eval_inputs/*.safetensors

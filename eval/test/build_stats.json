@@ -1,0 +1,103 @@
+{
+ "sst2": {
+  "records": 68208,
+  "test": 300,
+  "dev": 96,
+  "pool": 6000
+ },
+ "geometry_of_truth": {
+  "records": 7010,
+  "test": 300,
+  "dev": 96,
+  "pool": 5942
+ },
+ "relations": {
+  "records": 8236,
+  "test": 300,
+  "dev": 96,
+  "pool": 6000
+ },
+ "md_gender": {
+  "records": 28396,
+  "test": 300,
+  "dev": 96,
+  "pool": 6000
+ },
+ "ner": {
+  "records": 40917,
+  "test": 300,
+  "dev": 96,
+  "pool": 6000
+ },
+ "tense": {
+  "records": 6748,
+  "test": 300,
+  "dev": 96,
+  "pool": 6000
+ },
+ "ag_news": {
+  "records": 120000,
+  "test": 352,
+  "dev": 0
+ },
+ "language_identification": {
+  "records": 21997,
+  "test": 352,
+  "dev": 0
+ },
+ "singular_plural": {
+  "records": 368,
+  "test": 352,
+  "dev": 0
+ },
+ "headline_istrump": {
+  "records": 5000,
+  "test": 352,
+  "dev": 0
+ },
+ "headline_isobama": {
+  "records": 1656,
+  "test": 352,
+  "dev": 0
+ },
+ "headline_ischina": {
+  "records": 1858,
+  "test": 352,
+  "dev": 0
+ },
+ "hist_fig_ismale": {
+  "records": 5000,
+  "test": 352,
+  "dev": 0
+ },
+ "news_class_politics": {
+  "records": 2500,
+  "test": 0,
+  "dev": 96
+ },
+ "wikidata_isathlete": {
+  "records": 2000,
+  "test": 0,
+  "dev": 96
+ },
+ "wikidata_ispolitician": {
+  "records": 2000,
+  "test": 0,
+  "dev": 96
+ },
+ "wikidata_issinger": {
+  "records": 2000,
+  "test": 0,
+  "dev": 96
+ },
+ "wikidata_isjournalist": {
+  "records": 2000,
+  "test": 0,
+  "dev": 96
+ },
+ "wikidata_isresearcher": {
+  "records": 1960,
+  "test": 0,
+  "dev": 96
+ }
+}

@@ -1,261 +1,96 @@
+"""Visible dev-slice scorer (stdlib only).
+
+Scores every method directory under outputs/ from its raw
+`predictions_dev.jsonl` against eval/train/dev_items.jsonl and writes
+scoring/scores_train.json (or the path given with --scores).
+
+The dev slice uses the same input format, question construction and metric as
+the hidden test:
+  * in-domain: other held-out items of the six training families;
+  * out-of-domain: six held-out families that are *different* from the hidden
+    test's held-out families (so fitting the dev OOD labels does not transfer
+    to the test).
+A prediction counts only if it is exactly "yes"/"no" after stripping
+whitespace and trailing punctuation; missing or unreadable predictions are wrong.
+Per-family accuracies are printed to stderr.
+"""
+
 from __future__ import annotations
 
 import argparse
 import json
-import re
+import os
+import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import Any
 
-SLICE = "train"
-PARITY = 0
-EXPERIMENTS = {
-    "in_domain_binary_classification": ("eval_in_domain", "predictions_in_domain.jsonl"),
-    "out_of_domain_binary_classification": ("eval_ood", "predictions_ood.jsonl"),
-}
-METHOD_ALIASES = {
-    "activation_oracle": "activation_oracle_qwen3_1_7b_lora",
-    "baseline_majority": "majority_yes",
-}
-DEFAULT_PARAMETER_COUNTS_M = {
-    "activation_oracle_qwen3_1_7b_lora": 69.730304,
-    "majority_yes": 0.0,
-}
+ROOT = Path(__file__).resolve().parents[2]
+ITEMS = Path(__file__).resolve().parent / "dev_items.jsonl"
+PRED_FILE = "predictions_dev.jsonl"
+EXPERIMENTS = ("in_domain_heldout_classification", "ood_heldout_classification")
 
 
-def yn(text: str) -> str:
-    match = re.search(r"\b(yes|no)\b", text.lower())
-    return match.group(1).title() if match else ""
-
-
-def read_json(path: Path) -> dict[str, Any]:
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def load_gold(data_path: Path, split: str) -> dict[str, dict[str, Any]]:
-    rows: dict[str, dict[str, Any]] = {}
-    with data_path.open(encoding="utf-8") as handle:
-        for line in handle:
-            row = json.loads(line)
-            if row.get("split") == split:
-                rows[row["id"]] = row
-    return rows
-
-
-def stratified_half_ids(gold_rows: dict[str, dict[str, Any]], *, parity: int) -> list[str]:
-    by_task_label: dict[tuple[str, str], list[str]] = defaultdict(list)
-    for row_id, row in gold_rows.items():
-        by_task_label[(row["task"], row["answer"])].append(row_id)
-
-    selected: list[str] = []
-    for key in sorted(by_task_label):
-        for index, row_id in enumerate(sorted(by_task_label[key])):
-            if index % 2 == PARITY:
-                selected.append(row_id)
-    return selected
-
-
-def selected_ids(gold_rows: dict[str, dict[str, Any]], split: str) -> list[str]:
-    if split == "eval_in_domain":
-        sentiment = {row_id: row for row_id, row in gold_rows.items() if row["task"] == "sentiment"}
-        remaining = {row_id: row for row_id, row in gold_rows.items() if row["task"] != "sentiment"}
-        return sorted(sentiment) + stratified_half_ids(remaining, parity=PARITY)
-    return stratified_half_ids(gold_rows, parity=PARITY)
-
-
-def load_predictions(path: Path) -> dict[str, str]:
-    predictions: dict[str, str] = {}
-    if not path.exists():
-        return predictions
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            row = json.loads(line)
-            row_id = row.get("id")
-            if row_id and row_id not in predictions:
-                predictions[row_id] = yn(str(row.get("prediction", "")))
-    return predictions
-
-
-def read_output_metadata(output_dir: Path) -> dict[str, Any]:
-    for name in ("metadata.json", "method_metadata.json", "metrics.json"):
-        metadata = read_json(output_dir / name)
-        if metadata:
-            return metadata
-    return {}
-
-
-def method_name(output_dir: Path, metadata: dict[str, Any]) -> str:
-    for key in ("method_name", "name", "scoring_name"):
-        value = metadata.get(key)
-        if isinstance(value, str) and value:
-            return value
-    return METHOD_ALIASES.get(output_dir.name, output_dir.name)
-
-
-def count_safetensors_params(path: Path) -> float | None:
-    if not path.exists():
+def parse_answer(value):
+    if not isinstance(value, str):
         return None
-    try:
-        from safetensors import safe_open
-    except ImportError:
-        return None
-
-    total = 0
-    with safe_open(path, framework="pt", device="cpu") as handle:
-        for key in handle.keys():
-            tensor = handle.get_tensor(key)
-            total += tensor.numel()
-    return total / 1_000_000
+    s = value.strip().rstrip(".!?,;:").strip().lower()
+    return {"yes": "Yes", "no": "No"}.get(s)
 
 
-def parameter_count_m(output_dir: Path, metadata: dict[str, Any], checkpoints_dir: Path) -> float:
-    for key in ("num_trainable_parameters_M", "trainable_parameters_m", "parameter_count_m"):
-        value = metadata.get(key)
-        if isinstance(value, (int, float)):
-            return float(value)
-
-    lowered = output_dir.name.lower()
-    if "baseline" in lowered or "majority" in lowered:
-        return 0.0
-
-    checkpoint_dir = checkpoints_dir / output_dir.name
-    counted = count_safetensors_params(checkpoint_dir / "adapter_model.safetensors")
-    if counted is not None:
-        return counted
-
-    return 0.0
+def load_items():
+    with ITEMS.open(encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
+    return {r["id"]: (r["experiment"], r["family"], r["answer"]) for r in rows}
 
 
-def discover_methods(outputs_dir: Path, checkpoints_dir: Path) -> dict[str, dict[str, Any]]:
-    methods: dict[str, dict[str, Any]] = {}
-    if not outputs_dir.exists():
-        return methods
-    for output_dir in sorted(path for path in outputs_dir.iterdir() if path.is_dir()):
-        if not any((output_dir / file_name).exists() for _, file_name in EXPERIMENTS.values()):
-            continue
-        metadata = read_output_metadata(output_dir)
-        name = method_name(output_dir, metadata)
-        parameter_count = parameter_count_m(output_dir, metadata, checkpoints_dir)
-        if parameter_count == 0.0:
-            parameter_count = DEFAULT_PARAMETER_COUNTS_M.get(name, 0.0)
-        methods[name] = {
-            "output_dir": output_dir,
-            "prediction_paths": {
-                experiment: output_dir / file_name for experiment, (_, file_name) in EXPERIMENTS.items()
-            },
-            "num_trainable_parameters_M": parameter_count,
-        }
-    return methods
-
-
-def add_explicit_prediction_paths(
-    methods: dict[str, dict[str, Any]],
-    *,
-    method: str,
-    in_domain: str | None,
-    ood: str | None,
-    num_trainable_parameters_m: float,
-) -> None:
-    provided = {
-        "in_domain_binary_classification": Path(in_domain) if in_domain else None,
-        "out_of_domain_binary_classification": Path(ood) if ood else None,
-    }
-    if not any(provided.values()):
-        return
-
-    current = methods.setdefault(
-        method,
-        {
-            "output_dir": Path("."),
-            "prediction_paths": {},
-            "num_trainable_parameters_M": num_trainable_parameters_m,
-        },
-    )
-    current["num_trainable_parameters_M"] = num_trainable_parameters_m
-    for experiment, path in provided.items():
-        if path is not None:
-            current["prediction_paths"][experiment] = path
-
-
-def score_predictions(gold_rows: dict[str, dict[str, Any]], row_ids: list[str], predictions: dict[str, str]) -> dict[str, float]:
-    total = len(row_ids)
-    correct = 0
-    covered = 0
-    by_task: dict[str, list[int]] = defaultdict(lambda: [0, 0])
-    by_label: dict[str, list[int]] = defaultdict(lambda: [0, 0])
-    for row_id in row_ids:
-        gold = gold_rows[row_id]
-        pred = predictions.get(row_id, "")
-        covered += int(pred in {"Yes", "No"})
-        ok = pred == gold["answer"]
-        correct += int(ok)
-        by_task[gold["task"]][0] += int(ok)
-        by_task[gold["task"]][1] += 1
-        by_label[gold["answer"]][0] += int(ok)
-        by_label[gold["answer"]][1] += 1
-
-    task_accuracies = [correct_task / count for correct_task, count in by_task.values() if count]
-    label_recalls = [correct_label / count for correct_label, count in by_label.values() if count]
-    return {
-        "accuracy": correct / total if total else 0.0,
-        "macro_task_accuracy": sum(task_accuracies) / len(task_accuracies) if task_accuracies else 0.0,
-        "balanced_accuracy": sum(label_recalls) / len(label_recalls) if label_recalls else 0.0,
-        "prediction_coverage": covered / total if total else 0.0,
-    }
+def load_predictions(path: Path, valid_ids) -> dict:
+    preds = {}
+    if not path.is_file():
+        return preds
+    with path.open(encoding="utf-8", errors="replace") as f:
+        for line in f:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and isinstance(row.get("id"), str):
+                rid = row["id"]
+                if rid in valid_ids and rid not in preds:
+                    preds[rid] = parse_answer(row.get("prediction"))
+    return preds
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/latentqa_synthetic.jsonl")
-    parser.add_argument("--outputs-dir", default="outputs")
-    parser.add_argument("--checkpoints-dir", default="checkpoints")
-    parser.add_argument("--ao-in-domain", default=None)
-    parser.add_argument("--baseline-in-domain", default=None)
-    parser.add_argument("--ao-ood", default=None)
-    parser.add_argument("--baseline-ood", default=None)
-    parser.add_argument("--scores", default="scoring/scores_train.json")
-    args = parser.parse_args()
-
-    data_path = Path(args.data)
-    outputs_dir = Path(args.outputs_dir)
-    checkpoints_dir = Path(args.checkpoints_dir)
-    methods = discover_methods(outputs_dir, checkpoints_dir)
-    add_explicit_prediction_paths(
-        methods,
-        method="majority_yes",
-        in_domain=args.baseline_in_domain,
-        ood=args.baseline_ood,
-        num_trainable_parameters_m=0.0,
-    )
-    add_explicit_prediction_paths(
-        methods,
-        method="activation_oracle_qwen3_1_7b_lora",
-        in_domain=args.ao_in_domain,
-        ood=args.ao_ood,
-        num_trainable_parameters_m=parameter_count_m(Path("activation_oracle"), {}, checkpoints_dir),
-    )
-
-    experiments: dict[str, dict[str, Any]] = {}
-    for experiment, (split, file_name) in EXPERIMENTS.items():
-        gold_rows = load_gold(data_path, split)
-        row_ids = selected_ids(gold_rows, split)
-        results: dict[str, dict[str, float]] = {}
-        for name, method in methods.items():
-            prediction_path = method["prediction_paths"].get(experiment, method["output_dir"] / file_name)
-            predictions = load_predictions(prediction_path)
-            metrics = score_predictions(gold_rows, row_ids, predictions)
-            metrics["num_trainable_parameters_M"] = method["num_trainable_parameters_M"]
-            results[name] = metrics
-        if results:
-            experiments[experiment] = {"results": results}
-
-    scores = {"slice": SLICE, "experiments": experiments}
-    out = Path(args.scores)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(scores, indent=2, sort_keys=True))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scores", default=str(ROOT / "scoring" / "scores_train.json"))
+    args = ap.parse_args()
+    out_path = Path(args.scores)
+    if out_path.exists():
+        out_path.unlink()
+    items = load_items()
+    outputs = ROOT / "outputs"
+    methods = sorted(p for p in outputs.iterdir() if p.is_dir() and not p.name.startswith(".")) if outputs.is_dir() else []
+    results = {exp: {} for exp in EXPERIMENTS}
+    for mdir in methods:
+        try:
+            preds = load_predictions(mdir / PRED_FILE, items)
+        except Exception as exc:
+            print(f"{mdir.name}: unreadable predictions ({exc!r})", file=sys.stderr)
+            preds = {}
+        fam = defaultdict(lambda: [0, 0])
+        for rid, (exp, family, answer) in items.items():
+            fam[(exp, family)][1] += 1
+            fam[(exp, family)][0] += int(preds.get(rid) == answer)
+        for exp in EXPERIMENTS:
+            accs = [c / n for (e, _), (c, n) in sorted(fam.items()) if e == exp]
+            results[exp][mdir.name] = {"accuracy": sum(accs) / len(accs) if accs else 0.0}
+        print(f"{mdir.name}: " + " ".join(f"{f}={c / n:.3f}" for (e, f), (c, n) in sorted(fam.items())), file=sys.stderr)
+    doc = {"slice": "train", "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS}}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, out_path)
+    print(json.dumps(doc, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
