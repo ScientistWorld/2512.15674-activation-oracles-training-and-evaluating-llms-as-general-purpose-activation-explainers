@@ -155,7 +155,7 @@ def main():
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--max-steps", type=int, default=0, help="0 = full epochs")
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seed", type=int, default=1)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = p.parse_args()
 
@@ -222,7 +222,7 @@ def main():
         opt.zero_grad(set_to_none=True)
         if step % 50 == 0 or step == total - 1:
             el = time.time() - t0
-            rec = {"step": step, "loss": round(float(loss), 4), "elapsed_s": round(el, 1),
+            rec = {"step": step, "loss": round(loss.item(), 4), "elapsed_s": round(el, 1),
                    "steps_per_s": round((step + 1) / max(el, 1e-6), 3)}
             log.append(rec)
             print(json.dumps(rec), flush=True)
