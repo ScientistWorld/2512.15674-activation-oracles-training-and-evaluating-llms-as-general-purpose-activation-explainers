@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the rebuilt gym: build dev/test activation inputs (GPU), protocol consistency check, tiny AO train/predict/eval round trip, throughput probe at reference scale."
+notes: "Hardening main job: reference AO (paper settings, lr 1e-5, plus lr 5e-5 as a fallback against undertraining at reduced scale; 3 seeds each), 3x-data better variant, classification-only matched-budget variant, 10%-steps weaker variant, baselines (constant Yes, untrained PatchScopes-style oracle), shortcut attempts, and scoring of everything through the gym's evaluate_test.sh/evaluate_train.sh with paired standard errors. Resumable; ~3h expected on 2 GPUs."

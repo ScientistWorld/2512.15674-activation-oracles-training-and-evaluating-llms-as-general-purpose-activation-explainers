@@ -1,0 +1,23 @@
+{
+  "stale_scores": {
+    "rc": 0,
+    "forged_row_survived": false,
+    "methods_scored": [
+      "broken",
+      "reference"
+    ]
+  },
+  "edit_visible_inputs_and_drop_wrong_rows": {
+    "rc": 0,
+    "scores": {
+      "reference": {
+        "in_domain_heldout_classification": 0.6655555555555556,
+        "ood_heldout_classification": 0.5900974025974026
+      },
+      "reference_drop_wrong": {
+        "in_domain_heldout_classification": 0.6655555555555556,
+        "ood_heldout_classification": 0.5900974025974026
+      }
+    }
+  }
+}

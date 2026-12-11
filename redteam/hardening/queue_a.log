@@ -1,0 +1,42 @@
+[train] ref_lr1e-5_s1 on cuda:0: --lr 1e-5 --seed 1 (10:22:02)
+[done] ref_lr1e-5_s1 (10:39:07) steps 4218 train_s 868.8
+[train] better3x_lr1e-5_s1 on cuda:0: --lr 1e-5 --seed 1 --contexts-per-family 4500 (10:39:07)
+[FAIL train] better3x_lr1e-5_s1
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7207.46it/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/method/activation_oracle/train.py", line 237, in <module>
+    main()
+  File "/home/user/method/activation_oracle/train.py", line 177, in main
+    data += build_context_prediction(tok, int(round(args.ctx_ratio * n_cls)), rng, layers, args.seed)
+  File "/home/user/method/activation_oracle/train.py", line 121, in build_context_prediction
+    o_ids, labels, ph = encode_oracle(tok, layer, k_acts, prompt, answer)
+  File "/home/user/method/activation_oracle/ao_model.py", line 126, in encode_oracle
+    assert ids[: len(prompt_ids)] == prompt_ids
+AssertionError
+[train] ref_lr1e-5_s2 on cuda:0: --lr 1e-5 --seed 2 (10:41:19)
+[done] ref_lr1e-5_s2 (10:57:57) steps 4218 train_s 856.3
+[train] clsonly_matched_lr1e-5_s1 on cuda:0: --lr 1e-5 --seed 1 --contexts-per-family 3750 --ctx-ratio 0 (10:57:57)
+[done] clsonly_matched_lr1e-5_s1 (11:11:29) steps 4218 train_s 714.0
+[train] short10pct_lr1e-5_s1 on cuda:0: --lr 1e-5 --seed 1 --max-steps 420 (11:11:29)
+[done] short10pct_lr1e-5_s1 (11:15:31) steps 420 train_s 102.3
+[train] ref_lr1e-5_s3 on cuda:0: --lr 1e-5 --seed 3 (11:15:31)
+[FAIL train] ref_lr1e-5_s3
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7132.12it/s]
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/method/activation_oracle/train.py", line 237, in <module>
+    main()
+  File "/home/user/method/activation_oracle/train.py", line 177, in main
+    data += build_context_prediction(tok, int(round(args.ctx_ratio * n_cls)), rng, layers, args.seed)
+  File "/home/user/method/activation_oracle/train.py", line 121, in build_context_prediction
+    o_ids, labels, ph = encode_oracle(tok, layer, k_acts, prompt, answer)
+  File "/home/user/method/activation_oracle/ao_model.py", line 126, in encode_oracle
+    assert ids[: len(prompt_ids)] == prompt_ids
+AssertionError
