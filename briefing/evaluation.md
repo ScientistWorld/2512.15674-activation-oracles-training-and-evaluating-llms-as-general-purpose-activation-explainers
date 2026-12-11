@@ -33,7 +33,7 @@ bash scripts/evaluate_test.sh    # hidden test (grader side) -> scoring/scores_t
 
 Per-family accuracies are printed to stderr.
 
-Noise:
-- **Seed spread.** For the reference, OOD accuracy across training seeds has an sd of about 0.01–0.02, and in-domain about 0.02.
-- **Paired test SE.** Between two methods on the hidden test, the paired standard error of the OOD difference is about 0.01.
-- **Interpreting differences.** A difference smaller than about 0.02 OOD is not meaningful from a single run.
+Noise (hidden test, reference recipe):
+- **Seed spread.** Across 4 training seeds, held-out-family accuracy has sd 0.011 and in-domain sd 0.020. The weighted score 0.35 × ID + 0.65 × OOD has sd 0.006.
+- **Paired test SE.** Between two methods on the same items, the paired standard error is about 0.008 for the held-out difference and 0.006 for the weighted difference.
+- **Interpreting differences.** A single-run difference below about 0.015 in the weighted score is not meaningful.

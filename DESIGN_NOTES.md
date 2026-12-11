@@ -1,3 +1,5 @@
+> Historical (pre-hardening) notes about the earlier synthetic-data gym. The current design, scores and shortcut audit are in `HARDENING.md`; `REDTEAM.md` is the audit of the earlier gym.
+
 # Train/Test Evaluation Design Notes
 
 ## Checked

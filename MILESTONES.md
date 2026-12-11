@@ -36,5 +36,19 @@
 - Tightened one paper reference value from rounded 0.04 to 0.041 and reworded the research-direction note to stay method-safe for from-scratch agents.
 - Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all checks pass.
 
+### [2026-12-11] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the gym on the paper's held-out classification setting:
+  - 6 in-domain and 7 held-out public classification families;
+  - activation-only inputs (one Qwen3-1.7B layer-14 vector);
+  - hidden answers in `eval/test/`;
+  - evaluator-fixed items.
+- The method now follows the paper's recipe at reduced scale: classification plus self-supervised context prediction, layers 25/50/75%, norm-matched injection after layer 1, LoRA r 64.
+- Hidden-test results:
+  - reference 0.730 in-domain and 0.619 held-out (4 seeds: OOD sd 0.011);
+  - untrained PatchScopes-style read-out 0.504 / 0.502, constant answer 0.500 / 0.500. This is the paper's Fig. 6 direction.
+- Data-quantity ablation: 1/3 data < reference < 3× data (W −0.026 / 0 / +0.033 to +0.042, paired SE 0.006).
+- All red-team shortcuts are closed (see `HARDENING.md`).
+- `secondary_claims` is not claimed: the matched-budget diversity ablation (§6.2) is not reproduced on this metric, and the paper's secret-keeping, PersonaQA and model-diffing evaluations are not run.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus` after hardening. The remaining paper claims need fine-tuned target models and an 8B-scale budget.

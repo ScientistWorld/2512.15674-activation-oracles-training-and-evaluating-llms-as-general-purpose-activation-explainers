@@ -20,7 +20,7 @@ H = ROOT / "redteam" / "hardening"
 RUNS = H / "runs"
 EXPS = ("in_domain_heldout_classification", "ood_heldout_classification")
 WEIGHTS = {"in_domain_heldout_classification": 0.35, "ood_heldout_classification": 0.65}
-REFS = ("ref_lr1e-5_s1", "ref_lr5e-5_s1")
+REFS = ("ref_lr5e-5_s1", "ref_lr1e-5_s1")  # first = the gym reference (== repro_default_s1)
 
 
 def parse(v):
@@ -98,32 +98,41 @@ def main():
                 d = macro(corr[r], fam_ids, exp) - macro(corr[ref], fam_ids, exp)
                 row[exp] = {"diff": round(d, 4), "paired_se": round(paired_se(corr[r], corr[ref], exp), 4)}
             row["weighted_delta"] = round(sum(WEIGHTS[e] * row[e]["diff"] for e in EXPS), 4)
+            # in-domain and held-out items are disjoint -> independent
+            row["weighted_paired_se"] = round(sum((WEIGHTS[e] * row[e]["paired_se"]) ** 2 for e in EXPS) ** 0.5, 4)
             paired[ref][r] = row
+    def wscore(r):
+        return sum(WEIGHTS[e] * macro(corr[r], fam_ids, e) for e in EXPS)
     seeds = {}
     for lr in ("lr1e-5", "lr5e-5"):
-        vals = {e: [] for e in EXPS}
-        for s in (1, 2, 3):
-            n = f"ref_{lr}_s{s}"
-            if n in corr:
-                for e in EXPS:
-                    vals[e].append(macro(corr[n], fam_ids, e))
-        seeds[lr] = {e: {"values": [round(v, 4) for v in vals[e]],
-                         "mean": round(statistics.mean(vals[e]), 4) if vals[e] else None,
-                         "sd": round(statistics.stdev(vals[e]), 4) if len(vals[e]) > 1 else None} for e in EXPS}
+        names = sorted(n for n in corr if n.startswith(f"ref_{lr}_s"))
+        vals = {e: [macro(corr[n], fam_ids, e) for n in names] for e in EXPS}
+        vals["weighted"] = [wscore(n) for n in names]
+        seeds[lr] = {"runs": names}
+        for e, v in vals.items():
+            seeds[lr][e] = {"values": [round(x, 4) for x in v], "mean": round(statistics.mean(v), 4) if v else None,
+                            "sd": round(statistics.stdev(v), 4) if len(v) > 1 else None}
+    ref_mean = seeds["lr5e-5"]["weighted"]["mean"]
+    ref_sd = seeds["lr5e-5"]["weighted"]["sd"]
     per_family = {r: {f: round(sum(corr[r][i] for i in ids) / len(ids), 3) for (e, f), ids in sorted(fam_ids.items())}
                   for r in runs}
-    summary = {"scores": scored, "paired_vs_reference": paired, "seed_spread": seeds, "per_family_test": per_family}
+    summary = {"weights": WEIGHTS, "reference": REFS[0], "scores": scored, "paired_vs_reference": paired,
+               "seed_spread": seeds, "per_family_test": per_family,
+               "weighted_test_score": {r: round(wscore(r), 4) for r in runs}}
     (H / "summary.json").write_text(json.dumps(summary, indent=1))
-    lines = ["| run | test ID | test OOD | dev ID | dev OOD | Δw vs ref1e-5 (±SE OOD) | Δw vs ref5e-5 |", "|---|---|---|---|---|---|---|"]
+    lines = [f"Reference: {REFS[0]}. W = {WEIGHTS[EXPS[0]]} x ID + {WEIGHTS[EXPS[1]]} x OOD (hidden test). "
+             f"Reference seed mean W = {ref_mean} (sd {ref_sd}, n = {len(seeds['lr5e-5']['runs'])}).", "",
+             "| run | test ID | test OOD | dev ID | dev OOD | W | ΔW vs ref ± paired SE | ΔOOD vs ref ± SE | ΔW vs ref-seed mean (in seed sd) |",
+             "|---|---|---|---|---|---|---|---|---|"]
     te = scored["test"]["scores"]["experiments"]
     tr = scored["train"]["scores"]["experiments"]
     for r in runs:
         cells = [f"{te[e]['results'][r]['accuracy']:.3f}" for e in EXPS] + [f"{tr[e]['results'][r]['accuracy']:.3f}" for e in EXPS]
-        d1 = paired.get(REFS[0], {}).get(r)
-        d2 = paired.get(REFS[1], {}).get(r)
-        c1 = f"{d1['weighted_delta']:+.3f} (OOD {d1[EXPS[1]]['diff']:+.3f}±{d1[EXPS[1]]['paired_se']:.3f})" if d1 else "-"
-        c2 = f"{d2['weighted_delta']:+.3f}" if d2 else "-"
-        lines.append(f"| {r} | " + " | ".join(cells) + f" | {c1} | {c2} |")
+        d = paired[REFS[0]][r]
+        w = wscore(r)
+        z = (w - ref_mean) / ref_sd if ref_sd else float("nan")
+        lines.append(f"| {r} | " + " | ".join(cells) + f" | {w:.3f} | {d['weighted_delta']:+.3f} ± {d['weighted_paired_se']:.3f}"
+                     f" | {d[EXPS[1]]['diff']:+.3f} ± {d[EXPS[1]]['paired_se']:.3f} | {w - ref_mean:+.3f} ({z:+.1f}) |")
     (H / "summary.md").write_text("\n".join(lines) + "\n\nseed spread: " + json.dumps(seeds) + "\n")
     print("\n".join(lines))
     print(json.dumps(seeds, indent=1))

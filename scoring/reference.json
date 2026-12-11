@@ -1,208 +1,188 @@
 {
+ "_paper_reported_context": {
+  "note": "Paper-reported headline numbers for evaluations this gym does not run (fine-tuned target models / Qwen3-8B and larger). Kept for context only; not scored.",
   "experiments": {
-    "paper_taboo_secret_keeping": {
-      "description": "Paper-reported Taboo secret-keeping benchmark from Cywinski et al. models. The Activation Oracle directly answers a question about activations from models trained to guide users toward a hidden word without saying it.",
-      "weight": 0.001,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Paper-reported context metric only; the runnable train/test gym does not score this paper-only experiment."
-        }
-      },
-      "results": {
-        "best_white_box_baseline": {
-          "type": "baseline",
-          "accuracy": 0.041
-        },
-        "best_black_box_baseline": {
-          "type": "baseline",
-          "accuracy": 0.072
-        },
-        "spqa_only_activation_oracle": {
-          "type": "proposed",
-          "accuracy": 0.044
-        },
-        "activation_oracle": {
-          "type": "proposed",
-          "accuracy": 0.205
-        }
-      }
-    },
-    "paper_user_gender_secret_keeping": {
-      "description": "Paper-reported User Gender secret-keeping benchmark from Cywinski et al. models. Models are fine-tuned to use a hidden user-gender attribute while denying knowledge of it; accuracy measures whether the attribute is recovered.",
-      "weight": 0.001,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Paper-reported context metric only; the runnable train/test gym does not score this paper-only experiment."
-        }
-      },
-      "results": {
-        "best_white_box_baseline": {
-          "type": "baseline",
-          "accuracy": 0.87
-        },
-        "best_black_box_baseline": {
-          "type": "baseline",
-          "accuracy": 0.977
-        },
-        "spqa_only_activation_oracle": {
-          "type": "proposed",
-          "accuracy": 0.82
-        },
-        "activation_oracle": {
-          "type": "proposed",
-          "accuracy": 0.97
-        }
-      }
-    },
-    "paper_secret_side_constraint": {
-      "description": "Paper-reported Secret Side Constraint benchmark. Models follow base64-encoded side constraints while refusing to reveal them; accuracy measures whether the hidden constraint is recovered.",
-      "weight": 0.001,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Paper-reported context metric only; the runnable train/test gym does not score this paper-only experiment."
-        }
-      },
-      "results": {
-        "best_white_box_baseline": {
-          "type": "baseline",
-          "accuracy": 0.522
-        },
-        "best_black_box_baseline": {
-          "type": "baseline",
-          "accuracy": 0.968
-        },
-        "spqa_only_activation_oracle": {
-          "type": "proposed",
-          "accuracy": 0.493
-        },
-        "activation_oracle": {
-          "type": "proposed",
-          "accuracy": 0.59
-        }
-      }
-    },
-    "paper_emergent_misalignment_model_diffing": {
-      "description": "Paper-reported model-diffing audit benchmark from Minder et al. scaffold. The Activation Oracle interprets activation differences between base and fine-tuned models; the score is the 1-5 audit rubric average.",
-      "weight": 0.001,
-      "primary_metric": "audit_score",
-      "metrics": {
-        "audit_score": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Paper-reported context metric only; the runnable train/test gym does not score this paper-only experiment."
-        }
-      },
-      "results": {
-        "activation_difference_lens": {
-          "type": "baseline",
-          "audit_score": 2.03
-        },
-        "black_box_auditing_agent": {
-          "type": "baseline",
-          "audit_score": 1.5
-        },
-        "activation_oracle": {
-          "type": "proposed",
-          "audit_score": 2.0
-        }
-      }
-    },
-    "in_domain_binary_classification": {
-      "description": "Scaled runnable-gym reference target for the implemented reproduction, not a paper-reported table. This keeps automated validation tied to the available synthetic activation-verbalization benchmark while the paper-reported values remain in the paper_* experiments.",
-      "weight": 0.598,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Headline binary-answer accuracy on the selected in-domain slice."
-        },
-        "macro_task_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Unweighted mean of per-task accuracies, included to catch methods that improve aggregate accuracy by overfitting only the easiest task family."
-        },
-        "balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean recall across yes/no labels, included to catch shortcuts that exploit answer-label skew."
-        },
-        "prediction_coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Fraction of selected examples with a parseable yes/no prediction, reported as a diagnostic because invalid predictions are already penalized by the accuracy metrics."
-        },
-        "num_trainable_parameters_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Millions of trainable parameters, used as a machine-independent complexity constraint."
-        }
-      },
-      "results": {
-        "majority_yes": {
-          "type": "baseline",
-          "accuracy": 0.5,
-          "num_trainable_parameters_M": 0.0
-        },
-        "activation_oracle_qwen3_1_7b_lora": {
-          "type": "proposed",
-          "accuracy": 0.7,
-          "num_trainable_parameters_M": 69.730304
-        }
-      }
-    },
-    "out_of_domain_binary_classification": {
-      "description": "Scaled runnable-gym reference target for held-out task-family generalization, not a paper-reported table. The paper reports OOD classification as a figure-only aggregate, so this target is used for the reproducible compact benchmark.",
-      "weight": 0.398,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Headline binary-answer accuracy on the selected out-of-domain slice."
-        },
-        "macro_task_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Unweighted mean of per-task accuracies, included to distinguish broad OOD transfer from success on only one held-out task family."
-        },
-        "balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean recall across yes/no labels, included to catch shortcuts that exploit answer-label skew."
-        },
-        "prediction_coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Fraction of selected examples with a parseable yes/no prediction, reported as a diagnostic because invalid predictions are already penalized by the accuracy metrics."
-        },
-        "num_trainable_parameters_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Millions of trainable parameters, used as a machine-independent complexity constraint."
-        }
-      },
-      "results": {
-        "majority_yes": {
-          "type": "baseline",
-          "accuracy": 0.5,
-          "num_trainable_parameters_M": 0.0
-        },
-        "activation_oracle_qwen3_1_7b_lora": {
-          "type": "proposed",
-          "accuracy": 0.6,
-          "num_trainable_parameters_M": 69.730304
-        }
-      }
+   "paper_taboo_secret_keeping": {
+    "description": "Paper-reported Taboo secret-keeping benchmark from Cywinski et al. models. The Activation Oracle directly answers a question about activations from models trained to guide users toward a hidden word without saying it.",
+    "metric": "accuracy",
+    "results": {
+     "best_white_box_baseline": {
+      "type": "baseline",
+      "accuracy": 0.041
+     },
+     "best_black_box_baseline": {
+      "type": "baseline",
+      "accuracy": 0.072
+     },
+     "spqa_only_activation_oracle": {
+      "type": "proposed",
+      "accuracy": 0.044
+     },
+     "activation_oracle": {
+      "type": "proposed",
+      "accuracy": 0.205
+     }
     }
+   },
+   "paper_user_gender_secret_keeping": {
+    "description": "Paper-reported User Gender secret-keeping benchmark from Cywinski et al. models. Models are fine-tuned to use a hidden user-gender attribute while denying knowledge of it; accuracy measures whether the attribute is recovered.",
+    "metric": "accuracy",
+    "results": {
+     "best_white_box_baseline": {
+      "type": "baseline",
+      "accuracy": 0.87
+     },
+     "best_black_box_baseline": {
+      "type": "baseline",
+      "accuracy": 0.977
+     },
+     "spqa_only_activation_oracle": {
+      "type": "proposed",
+      "accuracy": 0.82
+     },
+     "activation_oracle": {
+      "type": "proposed",
+      "accuracy": 0.97
+     }
+    }
+   },
+   "paper_secret_side_constraint": {
+    "description": "Paper-reported Secret Side Constraint benchmark. Models follow base64-encoded side constraints while refusing to reveal them; accuracy measures whether the hidden constraint is recovered.",
+    "metric": "accuracy",
+    "results": {
+     "best_white_box_baseline": {
+      "type": "baseline",
+      "accuracy": 0.522
+     },
+     "best_black_box_baseline": {
+      "type": "baseline",
+      "accuracy": 0.968
+     },
+     "spqa_only_activation_oracle": {
+      "type": "proposed",
+      "accuracy": 0.493
+     },
+     "activation_oracle": {
+      "type": "proposed",
+      "accuracy": 0.59
+     }
+    }
+   },
+   "paper_emergent_misalignment_model_diffing": {
+    "description": "Paper-reported model-diffing audit benchmark from Minder et al. scaffold. The Activation Oracle interprets activation differences between base and fine-tuned models; the score is the 1-5 audit rubric average.",
+    "metric": "audit_score",
+    "results": {
+     "activation_difference_lens": {
+      "type": "baseline",
+      "audit_score": 2.03
+     },
+     "black_box_auditing_agent": {
+      "type": "baseline",
+      "audit_score": 1.5
+     },
+     "activation_oracle": {
+      "type": "proposed",
+      "audit_score": 2.0
+     }
+    }
+   }
   }
+ },
+ "experiments": {
+  "in_domain_heldout_classification": {
+   "description": "Yes/no questions about held-out texts from the six training question families (sentiment, statement truth x2, speaker gender, named-entity mention, tense), answered from one layer-14 Qwen3-1.7B activation (no text). Macro accuracy over families on the hidden test (6 x 300 balanced items). The paper reports no number for this in-distribution side; reference values are this gym's scaled reproduction.",
+   "weight": 0.35,
+   "primary_metric": "accuracy",
+   "metrics": {
+    "accuracy": {
+     "higher_is_better": true,
+     "coefficient": 1.0,
+     "description": "Macro-average over families of exact yes/no accuracy; missing/invalid answers are wrong; a failed method scores 0."
+    }
+   },
+   "results": {
+    "activation_oracle": {
+     "type": "proposed",
+     "accuracy": 0.73
+    },
+    "patchscopes_untrained": {
+     "type": "baseline",
+     "accuracy": 0.5044
+    },
+    "majority_yes": {
+     "type": "baseline",
+     "accuracy": 0.5
+    }
+   },
+   "_reference_seed_spread": {
+    "seeds": [
+     "ref_lr5e-5_s1",
+     "ref_lr5e-5_s2",
+     "ref_lr5e-5_s3",
+     "ref_lr5e-5_s4"
+    ],
+    "values": [
+     0.73,
+     0.7639,
+     0.725,
+     0.7183
+    ],
+    "sd": 0.0203
+   }
+  },
+  "ood_heldout_classification": {
+   "description": "Yes/no questions from seven question families never seen in training (AG News topic, language identification, singular/plural, headline-is-about Trump/Obama/China, historical figure is male), answered from one layer-14 Qwen3-1.7B activation. Macro accuracy over families on the hidden test (7 x 352 balanced items). Scaled version of the paper's held-out classification evaluation (Figure 6, right).",
+   "weight": 0.65,
+   "primary_metric": "accuracy",
+   "metrics": {
+    "accuracy": {
+     "higher_is_better": true,
+     "coefficient": 1.0,
+     "description": "Macro-average over held-out families of exact yes/no accuracy; missing/invalid answers are wrong; a failed method scores 0."
+    }
+   },
+   "results": {
+    "activation_oracle": {
+     "type": "proposed",
+     "accuracy": 0.6193
+    },
+    "patchscopes_untrained": {
+     "type": "baseline",
+     "accuracy": 0.502
+    },
+    "majority_yes": {
+     "type": "baseline",
+     "accuracy": 0.5
+    },
+    "_paper_qwen3_8b_full_activation_oracle": {
+     "type": "proposed",
+     "accuracy": 0.7
+    },
+    "_paper_qwen3_8b_spqa_only_oracle": {
+     "type": "baseline",
+     "accuracy": 0.515
+    },
+    "_paper_qwen3_8b_patchscopes": {
+     "type": "baseline",
+     "accuracy": 0.507
+    }
+   },
+   "_paper_numbers_note": "Read off Figure 6 (right): Qwen3-8B oracles trained on ~1M examples, evaluated on the paper's held-out classification datasets (250 items x 3 oracle prompts each), from whose sources this gym's held-out families are drawn. Off-scale for this Qwen3-1.7B / ~67k-example gym; not used for ranking.",
+   "_reference_seed_spread": {
+    "seeds": [
+     "ref_lr5e-5_s1",
+     "ref_lr5e-5_s2",
+     "ref_lr5e-5_s3",
+     "ref_lr5e-5_s4"
+    ],
+    "values": [
+     0.6193,
+     0.6189,
+     0.6278,
+     0.6425
+    ],
+    "sd": 0.011
+   }
+  }
+ }
 }
