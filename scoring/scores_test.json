@@ -4,6 +4,12 @@
       "results": {
         "majority_yes": {
           "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.5066666666666667
+        },
+        "smoke_ao": {
+          "accuracy": 0.4994444444444444
         }
       }
     },
@@ -11,6 +17,12 @@
       "results": {
         "majority_yes": {
           "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.5004058441558442
+        },
+        "smoke_ao": {
+          "accuracy": 0.5008116883116883
         }
       }
     }

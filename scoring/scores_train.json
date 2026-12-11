@@ -4,12 +4,24 @@
       "results": {
         "majority_yes": {
           "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.49652777777777773
+        },
+        "smoke_ao": {
+          "accuracy": 0.5
         }
       }
     },
     "ood_heldout_classification": {
       "results": {
         "majority_yes": {
+          "accuracy": 0.5
+        },
+        "patchscopes_untrained": {
+          "accuracy": 0.5
+        },
+        "smoke_ao": {
           "accuracy": 0.5
         }
       }
