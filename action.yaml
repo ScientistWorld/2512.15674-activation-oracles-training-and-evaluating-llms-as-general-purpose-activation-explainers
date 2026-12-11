@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam: evaluation-only shortcuts + 8 Activation Oracle variants (3 reference seeds, stored ckpt, 2 weaker, 2 better) each through the hidden test and a large fresh eval set"
+notes: "Redteam done: gold labels readable/editable in data/ and derivable from ids (1.0 test), text-only solver 1.0, self-reported/defaulted param count, stale-scores crash; weaker variants score lower, but OOD seed noise (sd 0.085) cancels a genuine in-domain gain. See REDTEAM.md"
