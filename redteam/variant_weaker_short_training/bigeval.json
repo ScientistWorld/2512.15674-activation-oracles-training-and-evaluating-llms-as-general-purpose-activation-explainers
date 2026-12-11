@@ -1,0 +1,18 @@
+{
+  "in_domain_test_mix": 0.505,
+  "n": {
+    "heldout_entity": 200,
+    "heldout_language": 200,
+    "sentiment": 200,
+    "topic": 200,
+    "truth_arithmetic": 200
+  },
+  "ood_test_mix": 0.3975,
+  "per_task": {
+    "heldout_entity": 0.5,
+    "heldout_language": 0.295,
+    "sentiment": 0.5,
+    "topic": 0.505,
+    "truth_arithmetic": 0.505
+  }
+}
