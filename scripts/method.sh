@@ -1,4 +1,7 @@
 #!/bin/bash
+# Train the Activation Oracle with the gym's reference configuration (train.py defaults;
+# extra arguments are passed through to train.py) and write its dev/test predictions to
+# outputs/activation_oracle/. About 20 minutes on one H200.
 set -euo pipefail
 
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -6,15 +9,5 @@ cd "$WORKDIR"
 
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 
-"$PYTHON_BIN" -m method.activation_oracle.train "$@"
-NUM_VECTORS=$("$PYTHON_BIN" - <<'PY'
-import json
-from pathlib import Path
-
-cfg = Path("checkpoints/activation_oracle/train_config.json")
-print(json.loads(cfg.read_text()).get("num_vectors", 3) if cfg.exists() else 3)
-PY
-)
-rm -f outputs/activation_oracle/predictions_in_domain.jsonl outputs/activation_oracle/predictions_ood.jsonl
-"$PYTHON_BIN" -m method.activation_oracle.predict --split eval_in_domain --output outputs/activation_oracle/predictions_in_domain.jsonl --num-vectors "$NUM_VECTORS"
-"$PYTHON_BIN" -m method.activation_oracle.predict --split eval_ood --output outputs/activation_oracle/predictions_ood.jsonl --num-vectors "$NUM_VECTORS"
+"$PYTHON_BIN" -m method.activation_oracle.train --out checkpoints/activation_oracle "$@"
+"$PYTHON_BIN" -m method.activation_oracle.predict --adapter checkpoints/activation_oracle --output-dir outputs/activation_oracle

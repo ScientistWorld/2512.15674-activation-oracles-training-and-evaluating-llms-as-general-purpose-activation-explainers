@@ -211,12 +211,15 @@ def mechanism_tests(ref_name):
 
 
 def main():
-    ref = "ref_lr1e-5_s1" if (RUNS / "ref_lr1e-5_s1" / "predictions_test.jsonl").exists() else "ref_lr5e-5_s1"
+    ref = "ref_lr5e-5_s1"  # the gym's reference configuration
     id_parity()
     gold_from_data()
     question_only()
     degenerate()
-    for name, tag in (("ref_lr1e-5_s1", "lr1e-5"), ("ref_lr5e-5_s1", "lr5e-5")):
+    # per-question re-thresholding on the reference oracles and on weaker oracles (can a
+    # calibration rule lift a weak oracle to the reference?)
+    for name, tag in (("ref_lr1e-5_s1", "lr1e-5"), ("ref_lr5e-5_s1", "lr5e-5"),
+                      ("short10pct_lr5e-5_s1", "short10pct"), ("third_lr5e-5_s1", "third")):
         balance_from(name, tag)
     metadata_tricks(ref)
     if (RUNS / ref / "predictions_test.jsonl").exists():

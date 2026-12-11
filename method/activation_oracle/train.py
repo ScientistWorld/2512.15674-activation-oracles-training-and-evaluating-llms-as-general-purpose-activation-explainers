@@ -151,7 +151,10 @@ def main():
     p.add_argument("--out", default=str(ROOT / "checkpoints" / "activation_oracle"))
     p.add_argument("--contexts-per-family", type=int, default=1500)
     p.add_argument("--ctx-ratio", type=float, default=1.5, help="context-prediction datapoints per classification datapoint")
-    p.add_argument("--lr", type=float, default=1e-5)
+    # Paper Table 1 uses 1e-5 with ~1M examples; at this ~15x smaller budget 1e-5 undertrains
+    # (see HARDENING.md), and the paper's own sweep (A.4) finds the full mixture insensitive to
+    # the learning rate over 1e-6..1e-4, so the scaled-down reference uses 5e-5.
+    p.add_argument("--lr", type=float, default=5e-5)
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--max-steps", type=int, default=0, help="0 = full epochs")

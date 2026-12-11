@@ -123,7 +123,10 @@ def encode_oracle(tokenizer, layer: int, num_positions: int, prompt: str, answer
         )
         assert full_str.startswith(prompt_str), (prompt_str[-60:], full_str[-80:])
         ids = list(tokenizer(full_str, add_special_tokens=False).input_ids)
-        assert ids[: len(prompt_ids)] == prompt_ids
+        if ids[: len(prompt_ids)] != prompt_ids:
+            # rare boundary merge (answer text starting with whitespace fuses with the
+            # generation prompt's trailing newlines): tokenize the answer part on its own
+            ids = prompt_ids + list(tokenizer(full_str[len(prompt_str):], add_special_tokens=False).input_ids)
         labels = [-100] * len(prompt_ids) + ids[len(prompt_ids):]
     ph = tokenizer(PLACEHOLDER, add_special_tokens=False).input_ids
     assert len(ph) == 1

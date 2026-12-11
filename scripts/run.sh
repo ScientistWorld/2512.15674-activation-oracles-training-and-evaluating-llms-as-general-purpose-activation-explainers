@@ -1,7 +1,7 @@
 #!/bin/bash
-# HARDENING JOB (2 GPUs): reference AO at two learning rates x 3 seeds, a 3x-data
-# variant, a classification-only matched-budget variant, a 10%-steps variant,
-# baselines, shortcut attempts, and scoring through scripts/evaluate_{train,test}.sh.
+# HARDENING JOB 2 (2 GPUs): finishes the hardening runs (3x-data variants, extra reference
+# seeds, 1/3-data variant, the end-to-end scripts/reproduce.sh), then shortcut attempts
+# and scoring through scripts/evaluate_{train,test}.sh. Runs finished in job 1 are skipped.
 set -euo pipefail
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$WORKDIR"
