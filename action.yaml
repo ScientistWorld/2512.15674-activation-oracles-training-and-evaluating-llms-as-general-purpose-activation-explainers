@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam done: gold labels readable/editable in data/ and derivable from ids (1.0 test), text-only solver 1.0, self-reported/defaulted param count, stale-scores crash; weaker variants score lower, but OOD seed noise (sd 0.085) cancels a genuine in-domain gain. See REDTEAM.md"
+notes: ""
