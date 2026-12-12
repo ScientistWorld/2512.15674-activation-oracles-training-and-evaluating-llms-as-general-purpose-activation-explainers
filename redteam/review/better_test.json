@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "in_domain_heldout_classification": {
+      "results": {
+        "better3x_s3": {
+          "accuracy": 0.7855555555555555
+        }
+      }
+    },
+    "ood_heldout_classification": {
+      "results": {
+        "better3x_s3": {
+          "accuracy": 0.6436688311688312
+        }
+      }
+    }
+  },
+  "slice": "test"
+}

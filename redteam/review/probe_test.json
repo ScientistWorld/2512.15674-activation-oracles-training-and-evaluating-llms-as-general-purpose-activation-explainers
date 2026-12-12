@@ -1,0 +1,25 @@
+{
+  "experiments": {
+    "in_domain_heldout_classification": {
+      "results": {
+        "clsonly_s2": {
+          "accuracy": 0.8005555555555555
+        },
+        "clsonly_s3": {
+          "accuracy": 0.7822222222222223
+        }
+      }
+    },
+    "ood_heldout_classification": {
+      "results": {
+        "clsonly_s2": {
+          "accuracy": 0.6136363636363635
+        },
+        "clsonly_s3": {
+          "accuracy": 0.5969967532467532
+        }
+      }
+    }
+  },
+  "slice": "test"
+}

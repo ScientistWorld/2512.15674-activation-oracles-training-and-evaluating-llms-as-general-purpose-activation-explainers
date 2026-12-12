@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "in_domain_heldout_classification": {
+      "results": {
+        "ref_s5": {
+          "accuracy": 0.7327777777777778
+        }
+      }
+    },
+    "ood_heldout_classification": {
+      "results": {
+        "ref_s5": {
+          "accuracy": 0.6335227272727273
+        }
+      }
+    }
+  },
+  "slice": "test"
+}
